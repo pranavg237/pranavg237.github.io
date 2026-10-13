@@ -188,7 +188,7 @@ Re-checked after the restyle.
 | Middle dots joining meta strings | **Clear.** Facts are one per line in a flex column with a 2px gap; chip lists are `<ul>` with `gap` and no separator glyph. |
 | Arrows appended to every link | **REVISED.** The original brief banned these outright. The reference marks outbound links with `↗`, and in a design where links carry no underline outside running prose, that glyph *is* the affordance — it is the only thing distinguishing "GitHub" in the rail from a label. So `↗` now appears on links that leave the site or the page, and nowhere else: not on `/projects`, not on `All projects`, not on nav items. It is drawn by a `::after` on `.ext` rather than typed into the content, so it never lands in a copied string. |
 | Monospace for every small label | **Clear.** Mono is confined to `<code>` and `<pre>`. Dates use Schibsted Grotesk with `tabular-nums`, which gives numeric alignment without the costume. |
-| Fade-and-slide-up entrances, hover animation on every card | **Clear.** No scroll-triggered animation, no `IntersectionObserver`, no hover transform. Links get a 120ms colour transition and nothing else. |
+| Fade-and-slide-up entrances, hover animation on every card | **REVISED.** Pranav asked for motion. Records do rise in on scroll, but tied to the hairline drawing above them rather than as a generic fade, and there are still no cards to animate. See §6. |
 | Numbered 01/02/03 markers on non-sequences | **Clear.** The only numbers in a margin are real dates. |
 | Stock illustrations | **Clear.** The only images are Pranav's About page portrait, project screenshots he supplies, and `og.png`. |
 
@@ -196,11 +196,15 @@ Re-checked after the restyle.
 
 ## 6. Motion
 
-**None.** The original brief's one moment — the accent rule under the name drawing itself on load — went with the accent colour. Nothing on the site animates except a 120ms colour transition on link hover.
+**Revised.** Pranav asked for the site to move. The motion stays inside the palette — no colour, no blobs — and is all built from the site's own parts: the masthead type, the hairlines, the ink fill.
 
-The global `prefers-reduced-motion` block remains, setting `animation-duration` and `transition-duration` to `0.01ms`, so the hover transition is dropped too for anyone who asks.
+- **Intro, once per visit.** The name and title rise out of a clipping mask; the nav, the rail and the first records follow in sequence. `sessionStorage` keeps it from replaying on every page change.
+- **Scroll.** Every section rule and record hairline draws itself left to right as it enters the viewport, and the record under it rises in, left column a beat ahead of the right. Records entering together are staggered as a batch.
+- **Hover.** Rail links fill with ink from the bottom and the text inverts; the `↗` turns to `→`. Nav items and titles draw an underline from the left.
+- **Page changes.** Cross-document View Transitions (`@view-transition`): the masthead holds still while the content column fades through.
+- **Photographs** (`img.reveal`) wipe up from the bottom edge.
 
----
+Nothing is hidden without JavaScript: the pre-paint script adds `.motion`, and removes it again if the reveal script has not started within 2.5s. Anyone with `prefers-reduced-motion: reduce` gets none of it, and the global block still zeroes the remaining hover transitions.
 
 ## 7. Theme
 
