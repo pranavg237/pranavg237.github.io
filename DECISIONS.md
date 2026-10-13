@@ -108,10 +108,11 @@ thing that switches — which also collapsed the toggle from three states to two
 and removed the `matchMedia` fallback it previously needed to report its own
 state honestly.
 
-**No animation anywhere.** The one page-load moment — the accent rule under the
-name drawing itself — went with the accent colour. Only a 120ms colour
-transition on link hover remains, and the `prefers-reduced-motion` block drops
-that too.
+**Motion is CSS driven by three classes.** `.intro`, `.motion` and `.is-in`
+are set by script; every animation is a CSS transition or keyframe keyed off
+them. The pre-paint script decides (`prefers-reduced-motion`, first visit this
+session) so there is no flash of visible-then-hidden content, and a 2.5s
+fallback drops `.motion` if the observer never starts. See `DESIGN.md` §6.
 
 **`localStorage` access is wrapped in `try/catch` in both directions.** It
 throws outright in some privacy configurations. The theme falls back to the

@@ -67,6 +67,29 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
         } catch (e) {
           /* Storage unavailable: the default dark palette stands. */
         }
+
+        /*
+          Motion is opt-out by OS setting, and keyed off a class set here so
+          nothing is ever hidden for someone without JavaScript. The masthead
+          intro plays once per visit, not on every page change.
+        */
+        var root = document.documentElement;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('motion');
+          try {
+            if (!sessionStorage.getItem('intro')) {
+              root.classList.add('intro');
+              sessionStorage.setItem('intro', '1');
+            }
+          } catch (e) {
+            root.classList.add('intro');
+          }
+          /* If the reveal script never starts, show everything rather than
+             leave content hidden. */
+          setTimeout(function () {
+            if (!root.classList.contains('io')) root.classList.remove('motion');
+          }, 2500);
+        }
       })();
     </script>
   </head>
@@ -76,16 +99,16 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
     <div class="shell">
       <header class="masthead">
         <Id class="masthead__id">
-          <a class="masthead__name" href="/">{profile.name},</a>
-          <span class="masthead__title">{profile.title}</span>
+          <a class="masthead__name mask" href="/"><span>{profile.name},</span></a>
+          <span class="masthead__title mask"><span>{profile.title}</span></span>
         </Id>
 
         <div class="masthead__right">
           <nav class="masthead__nav" aria-label="Primary">
             <ul>
               {
-                nav.map((item) => (
-                  <li>
+                nav.map((item, i) => (
+                  <li style={`--i: ${i}`}>
                     <a
                       href={item.href}
                       aria-current={isCurrent(item.href) ? 'page' : undefined}
@@ -110,7 +133,7 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
           <ul class="rail__links">
             {
               links.map((l, i) => (
-                <li>
+                <li style={`--i: ${i}`}>
                   <a
                     class:list={[
                       'rail__link',
@@ -137,6 +160,44 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
 
       <Footer />
     </div>
+
+    <script>
+      /*
+        Scroll reveals. Each section's rule draws itself, then its records
+        rise in one after another. Anything entering the viewport in the same
+        frame is staggered as a batch, so a record far down the page never
+        waits behind ones that were already shown.
+      */
+      const root = document.documentElement;
+
+      if (root.classList.contains('motion') && 'IntersectionObserver' in window) {
+        /* On the intro, the first records wait for the masthead rather than
+           racing it. */
+        let base = root.classList.contains('intro') ? 600 : 0;
+
+        const io = new IntersectionObserver(
+          (hits) => {
+            const shown = hits.filter((h) => h.isIntersecting);
+            shown.forEach((h, i) => {
+              const el = h.target as HTMLElement;
+              el.style.setProperty('--d', `${base + i * 70}ms`);
+              el.classList.add('is-in');
+              io.unobserve(el);
+            });
+            if (shown.length) base = 0;
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+
+        document
+          .querySelectorAll('.section, .row, .entry, .reveal')
+          .forEach((el) => io.observe(el));
+      } else {
+        root.classList.remove('motion');
+      }
+
+      root.classList.add('io');
+    </script>
   </body>
 </html>
 
