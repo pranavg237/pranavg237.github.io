@@ -24,6 +24,14 @@ visits or the one the sitemap lists. `BaseHead.astro` strips `.html` and maps
 deprecates the re-export; `astro check` flags every use. Also uses `z.url()`
 rather than the deprecated `z.string().url()` from Zod 4.
 
+**Search: one structured-data graph on every page.** `BaseHead.astro` emits a
+schema.org `WebSite`, `Person` and `WebPage` on every page, all sharing one
+`Person` `@id`, so every page reinforces the same entity for name searches.
+Home and About are `ProfilePage`s with the person as `mainEntity`; `sameAs` and
+`rel="me"` tie the site to the GitHub and LinkedIn profiles. The 404 is
+`noindex` with no canonical. Search Console verification is a blank constant in
+`BaseHead.astro`, emitted only once filled in.
+
 **Fonts copied into `public/fonts/` rather than imported from `node_modules`.**
 Importing the `@fontsource` CSS would let Vite hash the filename, which makes it
 impossible to write a stable `<link rel="preload">`. A fixed path plus a
