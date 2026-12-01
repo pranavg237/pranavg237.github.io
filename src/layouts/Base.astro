@@ -10,12 +10,20 @@ import avatar from '../assets/avatar.jpg';
 interface Props {
   title: string;
   description: string;
-  jsonLd?: boolean;
+  /** The page is about Pranav himself. See BaseHead. */
+  profilePage?: boolean;
+  noindex?: boolean;
   /** The home page is its own destination, so its nav entry is not marked. */
   home?: boolean;
 }
 
-const { title, description, jsonLd = false, home = false } = Astro.props;
+const {
+  title,
+  description,
+  profilePage = false,
+  noindex = false,
+  home = false,
+} = Astro.props;
 
 /*
   build.format is 'file', so pathname carries .html in the built output but not
@@ -49,7 +57,12 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} jsonLd={jsonLd} />
+    <BaseHead
+      title={title}
+      description={description}
+      profilePage={profilePage}
+      noindex={noindex}
+    />
     <!--
       Blocking, inline, and deliberately tiny: it runs before first paint so the
       correct theme is on <html> from the very first frame. No flash.

@@ -1,14 +1,27 @@
 ---
-import { profile } from '../data/resume';
+import { getImage } from 'astro:assets';
+import { profile, education } from '../data/resume';
+import headshot from '../assets/headshot.jpg';
 
 interface Props {
   title: string;
   description: string;
-  /** Set on the home page only. */
-  jsonLd?: boolean;
+  /**
+   * The page is about Pranav himself (home, about). Marks it as a schema.org
+   * ProfilePage, the type Google reads for a person's own site.
+   */
+  profilePage?: boolean;
+  /** Keep the page out of search results (the 404). */
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd = false } = Astro.props;
+const { title, description, profilePage = false, noindex = false } = Astro.props;
+
+/*
+  Paste the content value of Search Console's "HTML tag" verification method
+  here (the long token, not the whole tag). Empty means no tag is emitted.
+*/
+const googleSiteVerification = '';
 
 /*
   build.format is 'file', so Astro.url.pathname carries the .html extension
@@ -18,27 +31,98 @@ const { title, description, jsonLd = false } = Astro.props;
 const cleanPath =
   Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
 const canonical = new URL(cleanPath, Astro.site).href;
+const home = new URL('/', Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 
-const person = {
+/* A stable, absolute photo URL for the knowledge panel and image results. */
+const portrait = await getImage({ src: headshot, width: 440, format: 'jpg' });
+const portraitUrl = new URL(portrait.src, Astro.site).href;
+
+const [firstName, ...rest] = profile.name.split(' ');
+const lastName = rest.join(' ');
+const [uiuc, highSchool] = education;
+
+/*
+  One connected graph on every page: the site, the person it is about, and
+  this page. Every page pointing at the same Person @id lets a search engine
+  treat the whole site as one person's home, and sameAs ties that person to
+  the GitHub and LinkedIn profiles that already rank for the name.
+*/
+const personId = `${home}#person`;
+const websiteId = `${home}#website`;
+
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  url: Astro.site?.href,
-  email: `mailto:${profile.email}`,
-  jobTitle: profile.title,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Carrollton',
-    addressRegion: 'TX',
-    addressCountry: 'US',
-  },
-  affiliation: {
-    '@type': 'CollegeOrUniversity',
-    name: 'University of Illinois Urbana-Champaign',
-    url: 'https://illinois.edu',
-  },
-  sameAs: [profile.github, profile.linkedin, profile.handshake],
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: home,
+      name: profile.name,
+      description: profile.oneLiner,
+      inLanguage: 'en-US',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      givenName: firstName,
+      familyName: lastName,
+      url: home,
+      image: portraitUrl,
+      description: profile.oneLiner,
+      email: `mailto:${profile.email}`,
+      jobTitle: profile.title,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Quant Labs LLC',
+        founder: { '@id': personId },
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Carrollton',
+        addressRegion: 'TX',
+        addressCountry: 'US',
+      },
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: uiuc.school,
+        url: 'https://illinois.edu',
+      },
+      alumniOf: {
+        '@type': 'HighSchool',
+        name: highSchool.school,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Carrollton',
+          addressRegion: 'TX',
+          addressCountry: 'US',
+        },
+      },
+      knowsAbout: [
+        'Finance',
+        'Data science',
+        'Quantitative finance',
+        'Python',
+        'Django',
+        'Property tax protests',
+      ],
+      sameAs: [profile.github, profile.linkedin, profile.handshake],
+    },
+    {
+      '@type': profilePage ? 'ProfilePage' : 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { '@id': websiteId },
+      inLanguage: 'en-US',
+      ...(profilePage
+        ? { mainEntity: { '@id': personId } }
+        : { about: { '@id': personId } }),
+    },
+  ],
 };
 ---
 
@@ -48,14 +132,39 @@ const person = {
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+<meta name="author" content={profile.name} />
+{
+  noindex ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    <link rel="canonical" href={canonical} />
+  )
+}
+{
+  googleSiteVerification && (
+    <meta name="google-site-verification" content={googleSiteVerification} />
+  )
+}
+
+<!-- The same person as these profiles. -->
+<link rel="me" href={profile.github} />
+<link rel="me" href={profile.linkedin} />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={profilePage ? 'profile' : 'website'} />
+{
+  profilePage && (
+    <>
+      <meta property="profile:first_name" content={firstName} />
+      <meta property="profile:last_name" content={lastName} />
+    </>
+  )
+}
+<meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content={profile.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -94,12 +203,4 @@ const person = {
 
 <meta name="theme-color" content="#000000" />
 
-{
-  jsonLd && (
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(person)}
-    />
-  )
-}
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
