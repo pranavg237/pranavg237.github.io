@@ -13,7 +13,8 @@ stats:
   - { value: '10', label: customers in the first 2 months }
   - { value: $0, label: cloud hosting cost }
 featured: true
-order: 1
+order: 2
+tone: earlydmv
 ---
 
 ## What it is

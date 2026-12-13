@@ -15,9 +15,10 @@ interface Props {
   slug: string;
   interactive?: boolean;
   eager?: boolean;
+  wide?: boolean;
 }
 
-const { slug, interactive = false, eager = false } = Astro.props;
+const { slug, interactive = false, eager = false, wide = false } = Astro.props;
 ---
 
 {
@@ -32,7 +33,7 @@ const { slug, interactive = false, eager = false } = Astro.props;
     />
   )
 }
-{slug === 'protestly' && <Houses />}
+{slug === 'protestly' && <Houses wide={wide} />}
 {slug === 'ma-crossover-backtest' && <CrossoverChart interactive={interactive} />}
 {slug === 'self-hosted-infra' && <Infra />}
 

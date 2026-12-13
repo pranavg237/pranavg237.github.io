@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/resume';
+
+/** The one-liner, with each business in its own colour and linked. */
+const slugs: Record<string, string> = { Protestly: 'protestly', EarlyDMV: 'earlydmv' };
+const [first, ...rest] = profile.oneLiner.split(/(?<=\.)\s/);
+const parts = rest.join(' ').split(/(Protestly|EarlyDMV)/);
+---
+
+{first}{' '}<span class="rest">{parts.map((p) => slugs[p] ? <a data-tone={slugs[p]} href={`/projects/${slugs[p]}`}>{p}</a> : p)}</span>
+
+<style>
+  a {
+    color: var(--tone);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+</style>

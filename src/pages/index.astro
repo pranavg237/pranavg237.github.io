@@ -5,26 +5,24 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Stats from '../components/Stats.astro';
 import Tile from '../components/Tile.astro';
-import { profile, headline } from '../data/resume';
+import OneLiner from '../components/OneLiner.astro';
+import { headline } from '../data/resume';
 import headshot from '../assets/headshot.jpg';
 
 const projects = (await getCollection('projects'))
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-
-/* First sentence in ink, the rest in grey. */
-const [first, ...rest] = profile.oneLiner.split(/(?<=\.)\s/);
 ---
 
 <Base
-  title="Pranav Gillella — finance + data science at UIUC, founder of Quant Labs LLC"
-  description="Pranav Gillella studies finance + data science at UIUC. Founder of Quant Labs LLC, which runs EarlyDMV and Protestly. Working toward quant trading and research."
+  title="Pranav Gillella — founder of Quant Labs LLC, finance + data science at UIUC"
+  description="Pranav Gillella is the founder of Quant Labs LLC, which runs Protestly and EarlyDMV, and studies finance + data science at UIUC."
   profilePage
   home
 >
   {/* The name is the <h1> and lives in the masthead. */}
   <div class="hero">
-    <p class="hero__line">{first} <span>{rest.join(' ')}</span></p>
+    <p class="hero__line"><OneLiner /></p>
     <Image
       class="hero__photo reveal"
       src={headshot}
@@ -39,10 +37,9 @@ const [first, ...rest] = profile.oneLiner.split(/(?<=\.)\s/);
 
   <div class="home-projects">
   <Section title="Projects" gap="tight">
-    <div class="tiles">
-      {projects.map((p, i) => <Tile project={p} wide={i === 2} />)}
+    <div class="tiles tiles--lead">
+      {projects.map((p, i) => <Tile project={p} wide={i === 0} />)}
     </div>
-    <p class="more"><a href="/projects">All projects</a></p>
   </Section>
   </div>
 </Base>
@@ -63,7 +60,7 @@ const [first, ...rest] = profile.oneLiner.split(/(?<=\.)\s/);
     text-wrap: balance;
   }
 
-  .hero__line span {
+  .hero__line :global(.rest) {
     color: var(--muted);
   }
 

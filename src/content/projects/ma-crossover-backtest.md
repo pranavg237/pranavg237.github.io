@@ -13,7 +13,8 @@ stats:
   - { value: −34%, label: 'worst drop, against −55% for holding SPY' }
 caption: 'SPY, 2005 to August 2025, log scale. Solid line is the short average, dashed is the long one. Shaded where the strategy holds. The figures below are for the 50 / 200 day version, net of costs.'
 featured: true
-order: 3
+order: 4
+tone: backtester
 ---
 
 ## What it is

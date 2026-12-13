@@ -361,3 +361,11 @@ still prints all of it, and project write-ups are unchanged behind a click.
 | `short` on every job | new one-line versions, each built only from that record's bullets |
 | Backtester results | new on the site: 8.5% a year vs 10.5%, worst drop −34% vs −55%. Source: the 50 / 200 table in `quant-projects/alpaca-ma-crossover-bot/README.md` |
 | Backtester repo link | pointed at a repo that no longer exists (404); now `quant-projects/ma-crossover-backtest` |
+
+## Business first — 13 Dec 2026
+
+| Where | Was | Now |
+|---|---|---|
+| One-liner, social image, metadata | Studying finance + data science at UIUC. Founder of Quant Labs LLC. Working toward quant trading and research. | Founder of Quant Labs LLC. Running Protestly and EarlyDMV while studying finance + data science at UIUC. |
+| Home figures | $9K, $32K, 30, 4.00 | $32K for 30 homeowners, 2 weeks, $9K, 4.00 |
+| About | "same instinct" lines | the Quant Labs sentences are back, Protestly first. The quant goal stays as the last line |

@@ -25,6 +25,8 @@ const projects = defineCollection({
       .default({}),
     featured: z.boolean().default(false),
     order: z.number(),
+    /** The project's colour. Matches the custom properties in global.css. */
+    tone: z.enum(['protestly', 'earlydmv', 'backtester', 'infra']),
   }),
 });
 

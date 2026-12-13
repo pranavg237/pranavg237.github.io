@@ -1,16 +1,21 @@
 ---
 /** One house per homeowner Protestly represented: thirty of them. */
-const COLS = 6;
-const ROWS = 5;
-const houses = Array.from({ length: COLS * ROWS }, (_, i) => ({
-  x: (i % COLS) * 74,
-  y: Math.floor(i / COLS) * 66,
+interface Props {
+  wide?: boolean;
+}
+
+const TOTAL = 30;
+const cols = Astro.props.wide ? 10 : 6;
+const houses = Array.from({ length: TOTAL }, (_, i) => ({
+  x: (i % cols) * 74,
+  y: Math.floor(i / cols) * 66,
   i,
 }));
+const box = `-2 -2 ${cols * 74 - 22} ${(TOTAL / cols) * 66 - 16}`;
 ---
 
 <div class="houses">
-  <svg viewBox="-2 -2 422 314" role="img" aria-label="Thirty houses, one for each homeowner represented.">
+  <svg viewBox={box} role="img" aria-label="Thirty houses, one for each homeowner represented.">
     {
       houses.map(({ x, y, i }) => (
         <g transform={`translate(${x} ${y})`}>
@@ -32,9 +37,8 @@ const houses = Array.from({ length: COLS * ROWS }, (_, i) => ({
     height: 100%;
     display: grid;
     place-items: center;
-    padding: 7%;
-    background: var(--ink);
-    color: var(--paper);
+    padding: 6%;
+    background: color-mix(in srgb, var(--fill) 15%, var(--paper));
   }
 
   svg {
@@ -45,6 +49,6 @@ const houses = Array.from({ length: COLS * ROWS }, (_, i) => ({
   }
 
   .house {
-    fill: currentColor;
+    fill: var(--fill);
   }
 </style>

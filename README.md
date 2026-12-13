@@ -62,7 +62,8 @@ links:
   repo: https://github.com/...
   demo: https://...
 featured: true                 # true puts it on the home page
-order: 1                       # sort order, low first
+order: 1                       # sort order, low first; 1 is the lead tile
+tone: protestly                # its colour, see DESIGN.md §11
 ---
 
 ## What it is

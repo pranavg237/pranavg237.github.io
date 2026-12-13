@@ -37,7 +37,15 @@ const rows = jobs.map((job) => {
   const left = pct(month(from));
   const current = to.trim() === 'Present';
   const right = current ? 100 : pct(month(to) + 1);
-  return { job, left, width: right - left, current };
+  /* One colour, or hard-edged stripes when a record covers several projects. */
+  const tones = job.tones ?? [];
+  const stripe = 100 / tones.length;
+  const paint = tones.length
+    ? `;background:linear-gradient(${tones
+        .map((t, i) => `var(--${t}-fill) ${i * stripe}% ${(i + 1) * stripe}%`)
+        .join(',')})`
+    : '';
+  return { job, left, width: right - left, current, paint };
 });
 
 const years: { year: number; left: number }[] = [];
@@ -49,7 +57,7 @@ for (let y = 2023; y * 12 < END - 2; y++) years.push({ year: y, left: pct(y * 12
     <div>{years.map((y) => <span style={`left:${y.left}%`}>{y.year}</span>)}</div>
   </div>
   {
-    rows.map(({ job, left, width, current }) => (
+    rows.map(({ job, left, width, current, paint }) => (
       <details class="tl__row reveal">
         <summary>
           <div class="tl__who">
@@ -59,7 +67,7 @@ for (let y = 2023; y * 12 < END - 2; y++) years.push({ year: y, left: pct(y * 12
           <div class="tl__what">
             <div class="tl__track" aria-hidden="true">
               {years.map((y) => <i style={`left:${y.left}%`} />)}
-              <b class:list={[current && 'is-current']} style={`left:${left}%;width:${width}%`} />
+              <b class:list={[current && 'is-current']} style={`left:${left}%;width:${width}%${paint}`} />
             </div>
             <p class="tl__short">{job.short}</p>
             <p class="tl__dates tnum">{job.dates}</p>
@@ -126,7 +134,8 @@ for (let y = 2023; y * 12 < END - 2; y++) years.push({ year: y, left: pct(y * 12
     border-left: 1px solid var(--hairline);
   }
 
-  /* Finished things are grey, current ones are ink. */
+  /* Finished things are grey, current ones are ink, projects are their own
+     colour. */
   .tl__track b {
     position: absolute;
     top: 0;

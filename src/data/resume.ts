@@ -15,7 +15,11 @@ export interface Link {
   readonly href: string;
 }
 
+/** Which project's colour a thing carries. */
+export type Tone = 'protestly' | 'earlydmv' | 'backtester' | 'infra';
+
 export interface SubRole {
+  readonly tone?: Tone;
   readonly name: string;
   readonly href?: string;
   readonly summary: string;
@@ -23,6 +27,8 @@ export interface SubRole {
 }
 
 export interface Job {
+  /** One colour, or several split across the bar. None for everything else. */
+  readonly tones?: readonly Tone[];
   readonly org: string;
   readonly role: string;
   readonly dates: string;
@@ -37,6 +43,7 @@ export interface Job {
 
 /** A number set large, and the few words that make it mean something. */
 export interface Stat {
+  readonly tone?: Tone;
   readonly value: string;
   readonly label: string;
 }
@@ -79,11 +86,11 @@ export const profile = {
    */
   title: 'Founder, Quant Labs LLC',
   /**
-   * The one line from PROMPT.md. "Studying", not "majoring in": both résumés
+   * Business first, at Pranav's request (13 Dec 2026). "Studying", not "majoring in": both résumés
    * of 12 Oct 2026 list Finance and Data Science as intended, not declared.
    */
   oneLiner:
-    'Studying finance + data science at UIUC. Founder of Quant Labs LLC. Working toward quant trading and research.',
+    'Founder of Quant Labs LLC. Running Protestly and EarlyDMV while studying finance + data science at UIUC.',
   location: 'Carrollton, TX',
   email: 'prg6@illinois.edu',
   altEmail: 'pranav.gillella1@gmail.com',
@@ -103,9 +110,17 @@ export const links: readonly Link[] = [
 
 /** Home page figures. Each one also appears, with its context, in a record below. */
 export const headline: readonly Stat[] = [
+  {
+    value: '$32K',
+    label: 'cut from property tax bills for 30 homeowners',
+    tone: 'protestly',
+  },
+  {
+    value: '2 weeks',
+    label: 'cut from the wait for a DPS appointment, on average',
+    tone: 'earlydmv',
+  },
   { value: '$9K', label: 'Quant Labs revenue in its first 3 months' },
-  { value: '$32K', label: 'cut from clients’ property tax bills' },
-  { value: '30', label: 'homeowners represented at hearings' },
   { value: '4.00', label: 'current GPA at UIUC' },
 ];
 
@@ -114,6 +129,7 @@ export const headline: readonly Stat[] = [
 export const experience: readonly Job[] = [
   {
     org: 'Quant Labs LLC',
+    tones: ['protestly', 'earlydmv'],
     short: 'Two products, built and run alone. $9K in the first 3 months.',
     role: 'Founder & CEO',
     dates: 'Jun 2026 – Present',
@@ -128,6 +144,7 @@ export const experience: readonly Job[] = [
     subRoles: [
       {
         name: 'EarlyDMV',
+        tone: 'earlydmv',
         href: 'https://earlydmv.com',
         summary:
           'A paid service that finds and secures earlier Texas DPS driver license appointments. I founded it and am its full-stack developer.',
@@ -144,6 +161,7 @@ export const experience: readonly Job[] = [
         // over HTTPS, so linking it would send visitors into a browser TLS
         // warning. Restore the href once the site ships.
         name: 'Protestly',
+        tone: 'protestly',
         summary:
           'Automated property tax protests for Denton County homeowners, on a no-win, no-fee 25% contingency with zero upfront cost. I founded it and am its property tax consultant. The public site at theqntlabs.com is still in development.',
         bullets: [
@@ -203,6 +221,7 @@ export const experience: readonly Job[] = [
 export const projects: readonly Job[] = [
   {
     org: 'Linux, nginx, Cloudflare Tunnel',
+    tones: ['infra'],
     short: 'Both business sites on my own hardware, at $0 hosting cost.',
     role: 'Self-Hosted Web Infrastructure',
     dates: 'Jun 2026 – Present',
@@ -213,6 +232,7 @@ export const projects: readonly Job[] = [
   },
   {
     org: 'Python, Alpaca Markets API',
+    tones: ['backtester'],
     short: 'A backtester with the metrics written from scratch.',
     role: 'MA Crossover Backtesting Engine',
     dates: 'Mar 2026 – Present',

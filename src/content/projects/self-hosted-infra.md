@@ -9,8 +9,9 @@ summary: Both Quant Labs products run off my own Linux hardware behind a Cloudfl
 stats:
   - { value: '2', label: live production sites }
   - { value: $0, label: cloud hosting cost }
-featured: false
-order: 4
+featured: true
+order: 3
+tone: infra
 ---
 
 ## What it is

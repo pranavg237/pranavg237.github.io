@@ -23,6 +23,10 @@ The design brief for pranavg237.github.io.
 > is a timeline whose rows open; and long write-ups sit behind one click. §10
 > has the rules. Where an older section disagrees with §10, §10 wins.
 
+> **Third revision, same day.** Each project got a colour, the tiles turn over,
+> and the site leads with the businesses, Protestly first. See §11, which
+> overrides every "no hue" and "no accent" statement below.
+
 ---
 
 ## 1. Palette
@@ -278,8 +282,7 @@ keyed by slug:
 | MA crossover backtester | Real SPY closes with the two averages. On its own page the windows are sliders. |
 | Self-hosted infrastructure | The path a request takes. |
 
-Colour arrives only through photographs and screenshots. The interface itself
-is still black, white and one grey.
+Colour comes from photographs, screenshots and the project colours in §11.
 
 **Where the chart's numbers come from.** `src/data/spy.json` is dividend-adjusted
 SPY, 2005-01-03 to 2025-08-29 plus 250 days of warm-up, taken from the snapshot
@@ -296,3 +299,32 @@ native `<details>`, so search engines and find-in-page reach them.
 around the decimal point, so 4.00 reads as "4 . 00".
 
 **On a phone the rail follows the content**, so a page opens on its subject.
+
+---
+
+## 11. Project colours and turning tiles
+
+**A colour always means a project.** It is never decoration, and nothing that
+is not about a project gets one.
+
+| Project | Fill | Text on white (light theme) |
+|---|---|---|
+| Protestly | `#14C78D`, close to the green on its own site | `#08744F` |
+| EarlyDMV | `#F5A800`, the yellow on its own site | `#8A5A00` |
+| Backtester | `#6C9BFF` | `#2A57C5` |
+| Infrastructure | `#FF7A62` | `#B83A22` |
+
+Set `data-tone` on an element and everything inside can use `--tone` for text
+and lines or `--fill` for areas. Text on a fill is `#0A0A0A` in both themes.
+Quant Labs covers two products, so its timeline bar is striped in both colours.
+Figures that belong to the whole company, or to Pranav, stay in ink.
+
+**Protestly leads.** It is the full-width tile on the home page, first on
+`/projects`, and first in the one-liner. The backtester comes last: still there,
+not the highlight.
+
+**Tiles turn over** to show the project's `summary`. Hover turns them with a
+mouse, focus turns them from the keyboard, and on a touch screen the first tap
+turns and the second opens the page. With reduced motion the sides swap without
+the spin. Both sides are always in the HTML. If a `summary` grows past about 35
+words, check that it still fits the smallest tile (320px phone, and 1120px wide).

@@ -90,6 +90,17 @@
   --measure: 34rem;
 
   color-scheme: dark;
+
+  /* One colour per project. `fill` is for areas and takes near-black text on
+     top in both themes. See DESIGN.md §11. */
+  --protestly-fill: #14c78d;
+  --earlydmv-fill: #f5a800;
+  --backtester-fill: #6c9bff;
+  --infra-fill: #ff7a62;
+  --protestly: var(--protestly-fill);
+  --earlydmv: var(--earlydmv-fill);
+  --backtester: var(--backtester-fill);
+  --infra: var(--infra-fill);
 }
 
 /* The one explicit opt-out. Nothing here keys off prefers-color-scheme. */
@@ -100,6 +111,34 @@
   --rule: #d4d4d4;
   --hairline: #e6e6e6;
   color-scheme: light;
+
+  /* The same hues, dark enough to read as text on white. */
+  --protestly: #08744f;
+  --earlydmv: #8a5a00;
+  --backtester: #2a57c5;
+  --infra: #b83a22;
+}
+
+/* Anything inside a toned element can ask for --tone (text, lines) or --fill
+   (areas) without knowing which project it belongs to. */
+[data-tone="protestly"] {
+  --tone: var(--protestly);
+  --fill: var(--protestly-fill);
+}
+
+[data-tone="earlydmv"] {
+  --tone: var(--earlydmv);
+  --fill: var(--earlydmv-fill);
+}
+
+[data-tone="backtester"] {
+  --tone: var(--backtester);
+  --fill: var(--backtester-fill);
+}
+
+[data-tone="infra"] {
+  --tone: var(--infra);
+  --fill: var(--infra-fill);
 }
 
 @media (min-width: 50rem) {
@@ -700,14 +739,33 @@ time,
   gap: 3rem var(--col-gap);
 }
 
-@media (min-width: 50rem) {
+/* Beside the rail, two columns only fit the turned-over text from 1120px. The
+   home page has no rail and can split sooner. */
+@media (min-width: 70rem) {
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.tiles + .more {
-  margin-top: 1.5rem;
+@media (min-width: 50rem) {
+  .tiles--lead {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The home page: the lead project full width, the rest in a row under it. */
+@media (min-width: 70rem) {
+  .tiles--lead {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Between the two, three small tiles do not fit and two leave a hole, so the
+   second one goes full width as well. */
+@media (min-width: 50rem) and (max-width: 69.99rem) {
+  .tiles--lead > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* A link that ends a section — "All projects", "the résumé". */

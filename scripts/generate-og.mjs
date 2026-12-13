@@ -36,6 +36,8 @@ const PAPER = '#000000';
 const INK = '#ffffff';
 const MUTED = '#ababab';
 const RULE = '#383838';
+/** Project colours, from global.css. */
+const TONES = { Protestly: '#14c78d', EarlyDMV: '#f5a800' };
 
 /** satori accepts plain objects in place of JSX elements. */
 const h = (type, style, children) => ({ type, props: { style, children } });
@@ -62,7 +64,7 @@ const ogRow = (date, children, extra = {}) =>
         {
           display: 'flex',
           width: '200px',
-          color: MUTED,
+          color: TONES[date] ?? MUTED,
           fontSize: '22px',
           flexShrink: 0,
         },
@@ -127,33 +129,33 @@ const ogTree = h(
             marginTop: '26px',
             maxWidth: '760px',
           },
-          'Studying finance + data science at UIUC. Founder of Quant Labs LLC. Working toward quant trading and research.',
+          'Running Protestly and EarlyDMV while studying finance + data science at UIUC.',
         ),
         h('div', { display: 'flex', height: '34px' }),
       ],
       { borderTop: 'none', paddingTop: '0px' },
     ),
-    ogRow('Aug 2026', [
+    ogRow('Protestly', [
       h(
         'div',
         { display: 'flex', color: INK, fontSize: '24px', lineHeight: 1.5 },
-        'Freshman at UIUC — Gies Business, Finance + Data Science (intended)',
+        '$32K cut from property tax bills for 30 homeowners',
       ),
       h('div', { display: 'flex', height: '12px' }),
     ]),
-    ogRow('Jun 2026', [
+    ogRow('EarlyDMV', [
       h(
         'div',
         { display: 'flex', color: INK, fontSize: '24px', lineHeight: 1.5 },
-        'Quant Labs LLC — EarlyDMV and Protestly',
+        '2 weeks cut from the wait for a DPS appointment, on average',
       ),
       h('div', { display: 'flex', height: '12px' }),
     ]),
-    ogRow('Mar 2026', [
+    ogRow('UIUC', [
       h(
         'div',
         { display: 'flex', color: INK, fontSize: '24px', lineHeight: 1.5 },
-        'Backtesting engine, factor models, paper trading',
+        'Gies Business, Finance + Data Science (intended)',
       ),
     ]),
     // Spacer row keeps the rail running to the footer.

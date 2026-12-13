@@ -12,7 +12,8 @@ stats:
   - { value: 100%, label: committed for a second cycle }
 caption: One house for each homeowner represented.
 featured: true
-order: 2
+order: 1
+tone: protestly
 ---
 
 ## What it is
