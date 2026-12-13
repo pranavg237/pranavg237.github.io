@@ -28,7 +28,7 @@ rather than the deprecated `z.string().url()` from Zod 4.
 schema.org `WebSite`, `Person` and `WebPage` on every page, all sharing one
 `Person` `@id`, so every page reinforces the same entity for name searches.
 Home and About are `ProfilePage`s with the person as `mainEntity`; `sameAs` and
-`rel="me"` tie the site to the GitHub and LinkedIn profiles. The 404 is
+`rel="me"` tie the site to the GitHub profile. The 404 is
 `noindex` with no canonical. Search Console verification is a blank constant in
 `BaseHead.astro`, emitted only once filled in.
 

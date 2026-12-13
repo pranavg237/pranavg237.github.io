@@ -146,7 +146,7 @@ Below 800px — the reference's own breakpoint — the masthead stacks (identity
  │  ──────────────────────                     • Drafted the Terms of     │
  │  GitHub               ↗                       Service, Privacy Policy… │
  │  ──────────────────────                     • Handle all customer…     │
- │  LinkedIn             ↗                                                │
+ │  Handshake            ↗                                                │
  │  ──────────────────────                     │ EarlyDMV ↗               │
  │  Résumé (PDF)         ↗                     │ A paid Texas DPS…        │
  │  ──────────────────────                     │ • Cut appointment…       │
@@ -155,7 +155,7 @@ Below 800px — the reference's own breakpoint — the masthead stacks (identity
  │                                                                        │
  │  ────────────────────────────────────────────────────────────────────  │
  │  About  Experience  Projects  Résumé                                   │
- │  prg6@illinois.edu  pranav.gillella1@gmail.com  GitHub  LinkedIn       │
+ │  prg6@illinois.edu  pranav.gillella1@gmail.com  GitHub  Handshake      │
  │  © 2026 Pranav Gillella    Carrollton, TX                              │
  └────────────────────────────────────────────────────────────────────────┘
    ←   368px rail   →│←            content column             →

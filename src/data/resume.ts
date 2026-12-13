@@ -95,7 +95,6 @@ export const profile = {
   email: 'prg6@illinois.edu',
   altEmail: 'pranav.gillella1@gmail.com',
   github: 'https://github.com/pranavg237',
-  linkedin: 'https://www.linkedin.com/in/pranav-gillella-a953ba435',
   handshake: 'https://app.joinhandshake.com/profiles/rat3uj',
 } as const;
 
@@ -103,7 +102,6 @@ export const profile = {
 export const links: readonly Link[] = [
   { label: profile.email, href: `mailto:${profile.email}` },
   { label: 'GitHub', href: profile.github },
-  { label: 'LinkedIn', href: profile.linkedin },
   { label: 'Handshake', href: profile.handshake },
   { label: 'Résumé (PDF)', href: '/resume.pdf' },
 ];
@@ -433,4 +431,4 @@ export const outsideOfWork: readonly string[] = [
 ];
 
 /** Shown on /resume next to the PDF link. Update when public/resume.pdf changes. */
-export const resumeUpdated = '2026-10-12';
+export const resumeUpdated = '2026-12-13';

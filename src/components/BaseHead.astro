@@ -46,7 +46,7 @@ const [uiuc, highSchool] = education;
   One connected graph on every page: the site, the person it is about, and
   this page. Every page pointing at the same Person @id lets a search engine
   treat the whole site as one person's home, and sameAs ties that person to
-  the GitHub and LinkedIn profiles that already rank for the name.
+  the GitHub and Handshake profiles.
 */
 const personId = `${home}#person`;
 const websiteId = `${home}#website`;
@@ -109,7 +109,7 @@ const graph = {
         'Django',
         'Property tax protests',
       ],
-      sameAs: [profile.github, profile.linkedin, profile.handshake],
+      sameAs: [profile.github, profile.handshake],
     },
     {
       '@type': profilePage ? 'ProfilePage' : 'WebPage',
@@ -149,7 +149,6 @@ const graph = {
 
 <!-- The same person as these profiles. -->
 <link rel="me" href={profile.github} />
-<link rel="me" href={profile.linkedin} />
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />

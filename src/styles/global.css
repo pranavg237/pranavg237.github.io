@@ -487,7 +487,7 @@ time,
 
   .rail--row .rail__links {
     display: grid;
-    grid-template-columns: 1.4fr repeat(4, 1fr);
+    grid-template-columns: 1.4fr repeat(3, 1fr);
     gap: 0 var(--col-gap);
   }
 

@@ -384,3 +384,9 @@ From Pranav's registration calendar of 8 Dec 2026. "This semester" is now
 Finance and Data Science Discovery moved off the planned list; Linear Algebra
 and Accounting are not on the calendar, so they stay planned. Course numbers are
 given only where already known. Times and days are deliberately not published.
+
+## LinkedIn removed — 13 Dec 2026
+
+Pranav no longer has a LinkedIn account and cannot have one. It is gone from the
+links, the footer, the structured data, the GitHub profile page and
+`public/resume.pdf`. Do not add it back from an older résumé.
