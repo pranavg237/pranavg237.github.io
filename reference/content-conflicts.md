@@ -376,3 +376,11 @@ still prints all of it, and project write-ups are unchanged behind a click.
 functional. This replaces the earlier decision not to link it. It is linked
 from the Protestly page, `/experience` and `/resume`, and the "in development"
 wording is gone.
+
+## Spring 2027 schedule — 13 Dec 2026
+
+From Pranav's registration calendar of 8 Dec 2026. "This semester" is now
+"Fall 2026", and "Spring 2027" lists the five registered courses. Corporate
+Finance and Data Science Discovery moved off the planned list; Linear Algebra
+and Accounting are not on the calendar, so they stay planned. Course numbers are
+given only where already known. Times and days are deliberately not published.

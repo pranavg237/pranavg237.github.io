@@ -316,8 +316,9 @@ export const education: readonly Education[] = [
     gpa: '4.00',
     gpaLabel: 'current GPA',
     bullets: [
-      'This semester: Microeconomics, Public Speaking, CS 124, Business 101, and Freshman Academy (FIN 199).',
-      'Planned coursework: Data Science Discovery (STAT 107), Linear Algebra for Data Science (MATH 227), Corporate Finance (FIN 221), and Accounting (ACCY 201).',
+      'Fall 2026: Microeconomics, Public Speaking, CS 124, Business 101, and Freshman Academy (FIN 199).',
+      'Spring 2027: Corporate Finance (FIN 221), Data Science Discovery (STAT 107), Finance Academy, Introduction to Operations and Supply Chain Management, and Writing and Research.',
+      'Planned coursework: Linear Algebra for Data Science (MATH 227) and Accounting (ACCY 201).',
     ],
   },
   {
