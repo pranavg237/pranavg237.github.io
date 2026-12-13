@@ -369,3 +369,10 @@ still prints all of it, and project write-ups are unchanged behind a click.
 | One-liner, social image, metadata | Studying finance + data science at UIUC. Founder of Quant Labs LLC. Working toward quant trading and research. | Founder of Quant Labs LLC. Running Protestly and EarlyDMV while studying finance + data science at UIUC. |
 | Home figures | $9K, $32K, 30, 4.00 | $32K for 30 homeowners, 2 weeks, $9K, 4.00 |
 | About | "same instinct" lines | the Quant Labs sentences are back, Protestly first. The quant goal stays as the last line |
+
+## Protestly's site is live — 13 Dec 2026
+
+`theqntlabs.com` now serves over HTTPS, and Pranav confirmed it is fully
+functional. This replaces the earlier decision not to link it. It is linked
+from the Protestly page, `/experience` and `/resume`, and the "in development"
+wording is gone.

@@ -157,13 +157,11 @@ export const experience: readonly Job[] = [
         ],
       },
       {
-        // No href: theqntlabs.com is still in development and does not serve
-        // over HTTPS, so linking it would send visitors into a browser TLS
-        // warning. Restore the href once the site ships.
         name: 'Protestly',
         tone: 'protestly',
+        href: 'https://theqntlabs.com',
         summary:
-          'Automated property tax protests for Denton County homeowners, on a no-win, no-fee 25% contingency with zero upfront cost. I founded it and am its property tax consultant. The public site at theqntlabs.com is still in development.',
+          'Automated property tax protests for Denton County homeowners, on a no-win, no-fee 25% contingency with zero upfront cost. I founded it and am its property tax consultant.',
         bullets: [
           'Represented 30 homeowners in Appraisal Review Board video hearings, cutting their tax bills by $32K and generating $8K in fees.',
           'Retained all 30 clients for a second protest cycle — a 100% commitment rate after the first full season.',

@@ -4,7 +4,9 @@ tagline: An automated property tax protest pipeline for Denton County homeowners
 stack: [Python, Claude API, Playwright, Chrome MCP, nginx, Cloudflare Tunnel]
 role: Founder and property tax consultant
 dates: Jun 2026 – Present
-status: Live — service running, public site in development
+status: Live
+links:
+  live: https://theqntlabs.com
 summary: Protestly pulls the appraisal data, builds the evidence packet, files the protest and argues it at the hearing. If the bill does not go down, the homeowner pays nothing.
 stats:
   - { value: $32K, label: cut from client tax bills }
@@ -22,7 +24,7 @@ Denton County homeowners can protest their property appraisal every year, and mo
 
 It runs on a no-win, no-fee contingency model — 25% of what I save the homeowner, and zero upfront cost. If the protest does not reduce the bill, the homeowner pays nothing.
 
-The service is running and has been through a full protest season. The public site at theqntlabs.com is still in development, so there is no link to it here yet.
+The service is running and has been through a full protest season. Homeowners can get an estimate at [theqntlabs.com](https://theqntlabs.com).
 
 ## Why I built it
 

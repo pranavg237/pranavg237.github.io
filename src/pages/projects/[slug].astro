@@ -18,10 +18,13 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 
 const linkLabels: Record<string, string> = {
-  live: 'Live site',
   repo: 'Repository',
   demo: 'Demo',
 };
+
+/* The product's own address says more than "Live site". */
+const live = project.data.links.live;
+const host = live && new URL(live).host;
 
 const projectLinks = Object.entries(project.data.links).filter(
   ([, href]) => Boolean(href),
@@ -38,7 +41,18 @@ const projectLinks = Object.entries(project.data.links).filter(
     <div class="head">
       <h1>{project.data.title}</h1>
       <p class="head__facts">
-        {project.data.status}<br />{project.data.dates}
+        {project.data.status}
+        {
+          live && (
+            <>
+              {' at '}
+              <a class="ext" href={live} target="_blank" rel="noopener">
+                {host}
+              </a>
+            </>
+          )
+        }
+        <br />{project.data.dates}
       </p>
     </div>
 
@@ -59,7 +73,7 @@ const projectLinks = Object.entries(project.data.links).filter(
           {projectLinks.map(([key, href]) => (
             <li>
               <a class="ext" href={href} target="_blank" rel="noopener">
-                {linkLabels[key] ?? key}
+                {key === 'live' ? host : (linkLabels[key] ?? key)}
               </a>
             </li>
           ))}
@@ -108,6 +122,10 @@ const projectLinks = Object.entries(project.data.links).filter(
   .head__facts {
     color: var(--muted);
     font-family: var(--font-sans);
+  }
+
+  .head__facts a {
+    color: var(--tone);
   }
 
   .figure {

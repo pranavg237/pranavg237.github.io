@@ -179,7 +179,4 @@ reference/          the source résumés and the reconciliation notes
 - Lighthouse scores 100 across performance, accessibility, best practices and
   SEO on every page, measured against `astro preview`. Cumulative layout shift
   is 0.
-- `theqntlabs.com` is not linked from the site: it is still in development and
-  does not serve over HTTPS, so a link would land visitors in a browser security
-  warning. The two places to restore it are commented — see
-  `reference/content-conflicts.md`.
+- `theqntlabs.com` is linked as Protestly's site since 13 Dec 2026.
