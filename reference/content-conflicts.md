@@ -341,3 +341,10 @@ BUS 101, ECON 102, CMN 101 and FIN 199 (13 hr).
 
 `public/resume.pdf` is now the second 12 Oct one-pager, whose only change is
 the condensed SIG-ICPC bullet. Everything else in the master matches the site.
+
+## College GPA — 13 Dec 2026
+
+Pranav's own answer: a 4.0 on a 4.0 scale at UIUC so far. Added as the first
+UIUC bullet, "Current GPA 4.00 / 4.00", in the same form as Hebron's 3.95 / 4.00.
+"Current" because it will move; revisit each semester. `public/resume.pdf` is
+still the 12 Oct one-pager and does not list it.

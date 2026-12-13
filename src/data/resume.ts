@@ -285,6 +285,7 @@ export const education: readonly Education[] = [
     dates: 'Aug 2026 – May 2030',
     location: 'Champaign, IL',
     bullets: [
+      'Current GPA 4.00 / 4.00.',
       'This semester: Microeconomics, Public Speaking, CS 124, Business 101, and Freshman Academy (FIN 199).',
       'Planned coursework: Data Science Discovery (STAT 107), Linear Algebra for Data Science (MATH 227), Corporate Finance (FIN 221), and Accounting (ACCY 201).',
     ],
