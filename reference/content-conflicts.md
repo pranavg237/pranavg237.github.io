@@ -399,6 +399,6 @@ Both now show the 4.00 GPA and no LinkedIn. The one-page PDF export still had
 LinkedIn in its header, so that line was brought in line with the .docx; the text
 of both PDFs matches the .docx files exactly.
 
-Open, for Pranav: the one-pager says the SIG-ICPC project is "assignment
-pending" while the master and the site say online judge, rate limiting; and the
-master prints `github.com/pranavg237/ma-crossover-backtest`, which is a 404.
+Second revision the same evening: the one-pager's SIG-ICPC line, the master's
+backtester link and its spring coursework were corrected by Pranav. Both PDFs are
+now his own exports, unmodified, and nothing is left open.
