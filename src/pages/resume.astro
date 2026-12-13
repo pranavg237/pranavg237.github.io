@@ -32,8 +32,17 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
     >
       <span>Download the PDF</span>
       <span class="download__note">
-        Updated <time datetime={resumeUpdated}>{updated}</time>
+        One page, updated <time datetime={resumeUpdated}>{updated}</time>
       </span>
+    </a>
+    <a
+      class="download download--full"
+      href="/resume-full.pdf"
+      type="application/pdf"
+      target="_blank"
+    >
+      <span>Full version</span>
+      <span class="download__note">Three pages, everything in detail</span>
     </a>
     {/* Running prose, so the links keep their underlines. */}
     <p class="prose note">
@@ -94,6 +103,21 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
   .download:hover {
     background: var(--paper);
     color: var(--ink);
+  }
+
+  /* The second choice: outlined and smaller, filling on hover. */
+  .download--full {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--rule);
+    padding-block: clamp(0.9rem, 1.8vw, 1.35rem);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .download--full:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .download__note,

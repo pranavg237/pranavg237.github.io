@@ -109,7 +109,9 @@ build honours.
 
 ## Update the résumé
 
-1. Replace `public/resume.pdf`.
+1. Replace `public/resume.pdf` (the one-pager) and `public/resume-full.pdf` (the
+   master). If the master's page count changes, update the label in
+   `src/pages/resume.astro`.
 2. Update `resumeUpdated` at the bottom of `src/data/resume.ts` — it drives the
    "last updated" date shown on `/resume`.
 3. If the facts changed, update `src/data/resume.ts` too. It is the single
