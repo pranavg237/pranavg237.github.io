@@ -1,5 +1,6 @@
 ---
 import type { Job } from '../data/resume';
+import JobBody from './JobBody.astro';
 
 /**
  * One work or leadership record, in the reference's two-column form:
@@ -14,7 +15,6 @@ interface Props {
 }
 
 const { job, as: Heading = 'h3' }: Props = Astro.props;
-const SubHeading = Heading === 'h3' ? 'h4' : 'h5';
 ---
 
 <section class="entry" aria-label={`${job.role}, ${job.org}`}>
@@ -28,58 +28,6 @@ const SubHeading = Heading === 'h3' ? 'h4' : 'h5';
   </div>
 
   <div class="entry__body">
-    {job.summary && <p>{job.summary}</p>}
-    {
-      job.bullets.length > 0 && (
-        <ul class="bullets">
-          {job.bullets.map((b) => (
-            <li>{b}</li>
-          ))}
-        </ul>
-      )
-    }
-    {
-      job.subRoles?.map((sub) => (
-        <div class="sub">
-          <SubHeading class="sub__name">
-            {sub.href ? (
-              <a class="ext" href={sub.href} target="_blank" rel="noopener">
-                {sub.name}
-              </a>
-            ) : (
-              sub.name
-            )}
-          </SubHeading>
-          <p class="sub__summary">{sub.summary}</p>
-          <ul class="bullets">
-            {sub.bullets.map((b) => (
-              <li>{b}</li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    <JobBody job={job} subAs={Heading === 'h3' ? 'h4' : 'h5'} />
   </div>
 </section>
-
-<style>
-  /* A product inside the company that owns it. Indented against a hairline
-     rather than boxed — there are no cards on this site. */
-  .sub {
-    margin-top: 1.75rem;
-    padding-left: 1rem;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .sub > * + * {
-    margin-top: 0.6rem;
-  }
-
-  .sub__name {
-    font-size: var(--fs-body);
-  }
-
-  .sub__summary {
-    color: var(--muted);
-  }
-</style>

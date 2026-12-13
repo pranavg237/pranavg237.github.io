@@ -1,0 +1,47 @@
+---
+import { awards } from '../data/resume';
+---
+
+<ul class="awards">
+  {
+    awards.map((a) => (
+      <li>
+        <span class="tnum">{a.date}</span>
+        <h3>{a.name}</h3>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .awards {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem var(--col-gap);
+  }
+
+  li {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.8rem;
+  }
+
+  span {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
+  }
+
+  h3 {
+    margin-top: 0.3rem;
+    max-width: 14rem;
+  }
+
+  @media (min-width: 50rem) {
+    .awards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

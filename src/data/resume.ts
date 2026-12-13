@@ -28,9 +28,17 @@ export interface Job {
   readonly dates: string;
   /** Omitted for projects, which have a stack in `org` and no place of work. */
   readonly location?: string;
+  /** The record in one line, for the timeline on /experience. */
+  readonly short: string;
   readonly summary?: string;
   readonly bullets: readonly string[];
   readonly subRoles?: readonly SubRole[];
+}
+
+/** A number set large, and the few words that make it mean something. */
+export interface Stat {
+  readonly value: string;
+  readonly label: string;
 }
 
 export interface Education {
@@ -38,6 +46,9 @@ export interface Education {
   readonly credential: string;
   readonly dates: string;
   readonly location: string;
+  /** Out of 4.00. */
+  readonly gpa: string;
+  readonly gpaLabel: string;
   readonly bullets: readonly string[];
 }
 
@@ -90,23 +101,12 @@ export const links: readonly Link[] = [
   { label: 'Résumé (PDF)', href: '/resume.pdf' },
 ];
 
-/** Home page "Now" block. Three bullets, each dated for the rail. */
-export const now: readonly { date: string; text: string }[] = [
-  {
-    date: 'Aug 2026',
-    text:
-      'Freshman at UIUC in the Gies College of Business, intending to major in Finance + Data Science.',
-  },
-  {
-    date: 'Jun 2026',
-    text:
-      'Running Quant Labs LLC — EarlyDMV, a Texas DPS appointment rebooking service, and Protestly, property tax protests for Denton County homeowners.',
-  },
-  {
-    date: 'Mar 2026',
-    text:
-      'Teaching myself quant: a crossover backtester in Python, a Fama-French factor model, and working problems out of Joshi and Zhou’s Green Book.',
-  },
+/** Home page figures. Each one also appears, with its context, in a record below. */
+export const headline: readonly Stat[] = [
+  { value: '$9K', label: 'Quant Labs revenue in its first 3 months' },
+  { value: '$32K', label: 'cut from clients’ property tax bills' },
+  { value: '30', label: 'homeowners represented at hearings' },
+  { value: '4.00', label: 'current GPA at UIUC' },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -114,6 +114,7 @@ export const now: readonly { date: string; text: string }[] = [
 export const experience: readonly Job[] = [
   {
     org: 'Quant Labs LLC',
+    short: 'Two products, built and run alone. $9K in the first 3 months.',
     role: 'Founder & CEO',
     dates: 'Jun 2026 – Present',
     location: 'Carrollton, TX',
@@ -158,6 +159,7 @@ export const experience: readonly Job[] = [
   },
   {
     org: 'Snow City Cafe',
+    short: 'Customer service, food prep and cash handling in a high-volume cafe.',
     role: 'Cafe Associate',
     dates: 'Feb 2026 – Aug 2026',
     location: 'Carrollton, TX',
@@ -168,6 +170,7 @@ export const experience: readonly Job[] = [
   },
   {
     org: 'Intellichoice Tutoring',
+    short: 'Recruited 15+ peer tutors to serve 200 elementary students.',
     role: 'Co-President',
     dates: 'Aug 2025 – May 2026',
     location: 'Carrollton, TX',
@@ -179,6 +182,7 @@ export const experience: readonly Job[] = [
   },
   {
     org: 'Self-Employed',
+    short: 'Tutored 5 AP Calculus students. All 5 scored a 4 or higher.',
     role: 'Private Tutor',
     dates: 'Dec 2024 – May 2026',
     location: 'Remote',
@@ -199,6 +203,7 @@ export const experience: readonly Job[] = [
 export const projects: readonly Job[] = [
   {
     org: 'Linux, nginx, Cloudflare Tunnel',
+    short: 'Both business sites on my own hardware, at $0 hosting cost.',
     role: 'Self-Hosted Web Infrastructure',
     dates: 'Jun 2026 – Present',
     bullets: [
@@ -208,6 +213,7 @@ export const projects: readonly Job[] = [
   },
   {
     org: 'Python, Alpaca Markets API',
+    short: 'A backtester with the metrics written from scratch.',
     role: 'MA Crossover Backtesting Engine',
     dates: 'Mar 2026 – Present',
     bullets: [
@@ -225,6 +231,7 @@ export const projects: readonly Job[] = [
 export const leadership: readonly Job[] = [
   {
     org: 'Financial Engineering Club, University of Illinois',
+    short: 'Weekly sessions on derivatives pricing and trading strategy.',
     role: 'Member',
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
@@ -235,6 +242,7 @@ export const leadership: readonly Job[] = [
   },
   {
     org: 'Illini Venture Capital Association, University of Illinois',
+    short: '8-week venture capital bootcamp and live projects with partner firms.',
     role: 'Analyst',
     dates: 'Sep 2026 – Present',
     location: 'Champaign, IL',
@@ -245,6 +253,7 @@ export const leadership: readonly Job[] = [
   },
   {
     org: 'SIG-ICPC (Illinois Programming League), University of Illinois',
+    short: 'Preparing for the ICPC regional, and working on the online judge.',
     role: 'Member, Project Team',
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
@@ -255,6 +264,7 @@ export const leadership: readonly Job[] = [
   },
   {
     org: 'Gies Ambassadors, Gies College of Business',
+    short: 'Campus tours and student panels for prospective students.',
     role: 'Ambassador',
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
@@ -265,6 +275,7 @@ export const leadership: readonly Job[] = [
   },
   {
     org: 'Hebron High School Band',
+    short: 'Led a squad in a 200+ member ensemble. 1st at UIL State in 2024.',
     role: 'Squad Leader',
     dates: 'Aug 2022 – May 2026',
     location: 'Carrollton, TX',
@@ -284,8 +295,9 @@ export const education: readonly Education[] = [
     credential: 'B.S., Finance + Data Science (intended), Gies College of Business',
     dates: 'Aug 2026 – May 2030',
     location: 'Champaign, IL',
+    gpa: '4.00',
+    gpaLabel: 'current GPA',
     bullets: [
-      'Current GPA 4.00 / 4.00.',
       'This semester: Microeconomics, Public Speaking, CS 124, Business 101, and Freshman Academy (FIN 199).',
       'Planned coursework: Data Science Discovery (STAT 107), Linear Algebra for Data Science (MATH 227), Corporate Finance (FIN 221), and Accounting (ACCY 201).',
     ],
@@ -295,8 +307,9 @@ export const education: readonly Education[] = [
     credential: 'High School Diploma',
     dates: 'Aug 2022 – May 2026',
     location: 'Carrollton, TX',
+    gpa: '3.95',
+    gpaLabel: 'GPA',
     bullets: [
-      'GPA 3.95 / 4.00.',
       'National Merit Commended Scholar. AP Scholar with Distinction, with 5s in Calculus AB, Calculus BC and Computer Science A.',
     ],
   },
@@ -391,13 +404,13 @@ export const skills: readonly SkillGroup[] = [
 
 /** Short list for /about. Pranav edits this one. */
 export const outsideOfWork: readonly string[] = [
-  'Clarinet — TMEA All-State Band, 2026',
-  'Drum Corps International and the marching arts',
+  'Clarinet, All-State Band 2026',
+  'Drum corps and marching arts',
   'Gym and natural bodybuilding',
-  'Minnesota Timberwolves and Vikings',
+  'Timberwolves and Vikings',
   'Apple hardware',
-  'Running local AI models and following AI research',
-  'Math problem-solving for its own sake',
+  'Running local AI models',
+  'Math problems for their own sake',
 ];
 
 /** Shown on /resume next to the PDF link. Update when public/resume.pdf changes. */

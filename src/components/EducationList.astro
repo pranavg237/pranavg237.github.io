@@ -12,7 +12,11 @@ const asJobs: Job[] = education.map((ed) => ({
   role: ed.credential,
   dates: ed.dates,
   location: ed.location,
-  bullets: ed.bullets,
+  short: '',
+  bullets: [
+    `${ed.gpaLabel[0].toUpperCase()}${ed.gpaLabel.slice(1)} ${ed.gpa} / 4.00.`,
+    ...ed.bullets,
+  ],
 }));
 ---
 

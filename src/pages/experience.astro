@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Entry from '../components/Entry.astro';
-import EducationList from '../components/EducationList.astro';
-import SkillList from '../components/SkillList.astro';
-import AwardList from '../components/AwardList.astro';
+import Timeline from '../components/Timeline.astro';
+import EducationGrid from '../components/EducationGrid.astro';
+import SkillLevels from '../components/SkillLevels.astro';
+import AwardGrid from '../components/AwardGrid.astro';
 import { experience, projects, leadership } from '../data/resume';
 ---
 
@@ -12,33 +12,33 @@ import { experience, projects, leadership } from '../data/resume';
   title="Experience — Pranav Gillella"
   description="Pranav Gillella's experience: Quant Labs LLC, tutoring, self-directed quant and infrastructure projects, leadership, education, skills and awards."
 >
-  <Section title="Experience" as="h1">
-    {experience.map((job) => <Entry job={job} />)}
+  <Section title="Experience" as="h1" gap="tight">
+    <Timeline jobs={experience} />
   </Section>
 
-  <Section title="Projects">
-    {projects.map((p) => <Entry job={p} />)}
+  <Section title="Projects" gap="tight">
+    <Timeline jobs={projects} />
   </Section>
 
-  <Section title="Leadership">
-    {leadership.map((job) => <Entry job={job} />)}
+  <Section title="Leadership" gap="tight">
+    <Timeline jobs={leadership} />
   </Section>
 
-  <Section title="Education">
-    <EducationList />
+  <Section title="Education" gap="tight">
+    <EducationGrid />
   </Section>
 
   <Section title="Skills" gap="tight">
-    <SkillList />
+    <SkillLevels />
   </Section>
 
-  <Section title="Awards" gap="rows">
-    <AwardList />
+  <Section title="Awards" gap="tight">
+    <AwardGrid />
   </Section>
 
   <Section gap="tight">
     <p class="prose">
-      The same record as a one-page document: <a href="/resume">résumé</a>.
+      Everything written out on one page: <a href="/resume">résumé</a>.
     </p>
   </Section>
 </Base>

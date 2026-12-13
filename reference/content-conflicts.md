@@ -348,3 +348,16 @@ Pranav's own answer: a 4.0 on a 4.0 scale at UIUC so far. Added as the first
 UIUC bullet, "Current GPA 4.00 / 4.00", in the same form as Hebron's 3.95 / 4.00.
 "Current" because it will move; revisit each semester. `public/resume.pdf` is
 still the 12 Oct one-pager and does not list it.
+
+## Shorter site text — 13 Dec 2026
+
+Pranav asked for less text. Nothing was removed from the record: `/resume`
+still prints all of it, and project write-ups are unchanged behind a click.
+
+| Where | Change |
+|---|---|
+| Home "Now" block | removed; the one-liner and the four headline numbers cover it |
+| About | cut to about 60 words, using Pranav's own sentences. The InvestWrite and Quant Labs lines moved out; both are on `/experience` |
+| `short` on every job | new one-line versions, each built only from that record's bullets |
+| Backtester results | new on the site: 8.5% a year vs 10.5%, worst drop −34% vs −55%. Source: the 50 / 200 table in `quant-projects/alpaca-ma-crossover-bot/README.md` |
+| Backtester repo link | pointed at a repo that no longer exists (404); now `quant-projects/ma-crossover-backtest` |

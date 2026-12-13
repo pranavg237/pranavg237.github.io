@@ -6,7 +6,12 @@ role: Quantitative developer, independent research
 dates: Mar 2026 – Present
 status: In progress
 links:
-  repo: https://github.com/pranavg237/ma-crossover-backtest
+  repo: https://github.com/pranavg237/quant-projects/tree/main/ma-crossover-backtest
+summary: It buys when the short average crosses above the long one and sells when it crosses back. On SPY it returned less than buying and holding, but it fell less in the worst stretch.
+stats:
+  - { value: 8.5%, label: 'a year, against 10.5% for holding SPY' }
+  - { value: −34%, label: 'worst drop, against −55% for holding SPY' }
+caption: 'SPY, 2005 to August 2025, log scale. Solid line is the short average, dashed is the long one. Shaded where the strategy holds. The figures below are for the 50 / 200 day version, net of costs.'
 featured: true
 order: 3
 ---
@@ -45,4 +50,4 @@ Extending the engine to a Fama-French factor model, and working through Joshi's 
 
 ## Links
 
-The repository is at [github.com/pranavg237/ma-crossover-backtest](https://github.com/pranavg237/ma-crossover-backtest).
+The repository is at [github.com/pranavg237/quant-projects](https://github.com/pranavg237/quant-projects/tree/main/ma-crossover-backtest).

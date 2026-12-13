@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
-import Row from '../../components/Row.astro';
+import Tile from '../../components/Tile.astro';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -13,21 +13,9 @@ const projects = (await getCollection('projects')).sort(
   title="Projects — Pranav Gillella"
   description="Projects by Pranav Gillella: EarlyDMV, Protestly, a moving average crossover backtester, and the self-hosted infrastructure the businesses run on."
 >
-  <Section title="Projects" as="h1" gap="rows">
-    {
-      projects.map((p) => (
-        <Row date={p.data.dates}>
-          <h2 class="card__title">
-            <a href={`/projects/${p.id}`}>{p.data.title}</a>
-          </h2>
-          <p>{p.data.tagline}</p>
-          <ul class="chips">
-            {p.data.stack.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-        </Row>
-      ))
-    }
+  <Section title="Projects" as="h1" gap="tight">
+    <div class="tiles">
+      {projects.map((p) => <Tile project={p} as="h2" />)}
+    </div>
   </Section>
 </Base>

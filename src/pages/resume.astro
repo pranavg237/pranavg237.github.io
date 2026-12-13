@@ -24,19 +24,21 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
   description="Download Pranav Gillella's résumé as a PDF, or read the same record inline."
 >
   <Section title="Résumé" as="h1" gap="tight">
-    <p class="more">
-      <a class="ext" href="/resume.pdf" type="application/pdf" target="_blank"
-        >Download the PDF</a
-      >
-    </p>
-    <p class="note tnum">
-      Last updated <time datetime={resumeUpdated}>{updated}</time>
-    </p>
+    <a
+      class="download"
+      href="/resume.pdf"
+      type="application/pdf"
+      target="_blank"
+    >
+      <span>Download the PDF</span>
+      <span class="download__note">
+        Updated <time datetime={resumeUpdated}>{updated}</time>
+      </span>
+    </a>
     {/* Running prose, so the links keep their underlines. */}
     <p class="prose note">
-      The full record is below and on the <a href="/experience"
-        >experience page</a
-      >. For anything not covered here, email <a
+      The full record is below. The <a href="/experience">experience page</a> has
+      the short version. For anything not covered here, email <a
         href={`mailto:${profile.email}`}>{profile.email}</a
       > or <a href={`mailto:${profile.altEmail}`}>{profile.altEmail}</a>.
     </p>
@@ -66,3 +68,42 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
     <AwardList />
   </Section>
 </Base>
+
+<style>
+  .download {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    transition:
+      background-color 250ms var(--ease),
+      color 250ms var(--ease);
+  }
+
+  .download:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .download__note,
+  .download__note time {
+    font-variant-numeric: normal;
+  }
+
+  .download__note {
+    font-size: var(--fs-body);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+</style>

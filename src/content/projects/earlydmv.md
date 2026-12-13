@@ -7,6 +7,11 @@ dates: Jun 2026 – Present
 status: Live
 links:
   live: https://earlydmv.com
+summary: Texas DPS appointments are booked out months ahead, but slots open up constantly as people cancel. EarlyDMV watches for those openings and rebooks customers into an earlier one.
+stats:
+  - { value: 2 weeks, label: 'cut from the wait, on average' }
+  - { value: '10', label: customers in the first 2 months }
+  - { value: $0, label: cloud hosting cost }
 featured: true
 order: 1
 ---

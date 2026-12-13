@@ -1,0 +1,64 @@
+---
+import type { Stat } from '../data/resume';
+
+/** Figures set large, each with the few words that make it mean something. */
+
+interface Props {
+  items: readonly Stat[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="stats reveal">
+  {
+    items.map((s) => (
+      <div>
+        <dt>{s.label}</dt>
+        <dd>{s.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem var(--col-gap);
+  }
+
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+
+  dt {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.3;
+    max-width: 15rem;
+    text-wrap: balance;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  @media (min-width: 50rem) {
+    .stats {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    }
+  }
+</style>

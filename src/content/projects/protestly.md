@@ -5,6 +5,12 @@ stack: [Python, Claude API, Playwright, Chrome MCP, nginx, Cloudflare Tunnel]
 role: Founder and property tax consultant
 dates: Jun 2026 – Present
 status: Live — service running, public site in development
+summary: Protestly pulls the appraisal data, builds the evidence packet, files the protest and argues it at the hearing. If the bill does not go down, the homeowner pays nothing.
+stats:
+  - { value: $32K, label: cut from client tax bills }
+  - { value: '30', label: homeowners represented at hearings }
+  - { value: 100%, label: committed for a second cycle }
+caption: One house for each homeowner represented.
 featured: true
 order: 2
 ---

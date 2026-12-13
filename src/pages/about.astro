@@ -12,50 +12,36 @@ import headshot from '../assets/headshot.jpg';
   description="Pranav Gillella, from Carrollton, Texas to UIUC. Why I'm pairing finance with data science, and what I'm building toward."
 >
   <Section title="About" as="h1" gap="tight">
-    {/* Square and sharp-edged: the site has no rounded corners. See DESIGN.md §5. */}
-    <Image
-      class="portrait reveal"
-      src={headshot}
-      alt="Pranav Gillella"
-      width={440}
-      height={553}
-      loading="eager"
-    />
-    <div class="prose">
-      <p>
-        I grew up in Carrollton, Texas, and I'm a freshman at the University of
-        Illinois, in Gies, working toward a major in Finance + Data Science.
-      </p>
-      <p>
-        Markets came first — in 2023 I won the Stock Market Game and was a
-        national finalist in InvestWrite. What stuck wasn't the winning. It was
-        that an argument about a company could be checked against what happened
-        next. Code came second, through AP Computer Science, and it's the same
-        instinct: make the claim, then find out whether you were right.
-      </p>
-      <p>
-        So I do both. Finance without programming means taking someone else's
-        numbers on faith; programming without finance means building tools with
-        no view of what's worth measuring.
-      </p>
-      <p>
-        I run Quant Labs LLC — two products I built and operate alone. EarlyDMV
-        rebooks Texas DPS driver license appointments into earlier slots.
-        Protestly files Denton County property tax protests and argues them at
-        the appraisal review board. Both are live, both have paying customers,
-        both on hardware I manage myself.
-      </p>
-      <p>
-        I'm working toward quant research or trading. The <a
-          href="/projects/ma-crossover-backtest">backtester</a
-        > is where that starts — I wrote the metrics from scratch to understand
-        what they hide.
-      </p>
+    <div class="about">
+      {/* Square and sharp-edged: the site has no rounded corners. See DESIGN.md §5. */}
+      <Image
+        class="portrait reveal"
+        src={headshot}
+        alt="Pranav Gillella"
+        widths={[440, 720, 960]}
+        sizes="(min-width: 50rem) 32vw, 100vw"
+        loading="eager"
+      />
+      <div class="about__text">
+        <p>
+          I grew up in Carrollton, Texas. Markets came first: in 2023 I won the
+          Stock Market Game. Code came second, through AP Computer Science.
+        </p>
+        <p>
+          It's the same instinct. Make the claim, then find out whether you were
+          right.
+        </p>
+        <p class="about__next">
+          I'm working toward quant research or trading. The <a
+            href="/projects/ma-crossover-backtest">backtester</a
+          > is where that starts.
+        </p>
+      </div>
     </div>
   </Section>
 
   <Section title="Outside of work" gap="tight">
-    <ul class="plain">
+    <ul class="outside">
       {outsideOfWork.map((item) => <li>{item}</li>)}
     </ul>
   </Section>
@@ -71,12 +57,60 @@ import headshot from '../assets/headshot.jpg';
 </Base>
 
 <style>
+  .about {
+    width: 100%;
+    display: grid;
+    gap: 2rem var(--col-gap);
+  }
+
   .portrait {
-    display: block;
-    width: 220px;
+    width: 100%;
     height: auto;
-    max-width: 100%;
-    margin-bottom: 2rem;
-    border: 1px solid var(--rule);
+  }
+
+  .about__text {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    line-height: 1.22;
+    letter-spacing: -0.022em;
+  }
+
+  .about__text > * + * {
+    margin-top: 1.1em;
+  }
+
+  .about__next {
+    color: var(--muted);
+  }
+
+  .about__next a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .outside {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .outside li {
+    border-top: 1px solid var(--hairline);
+    padding: 0.55em 0;
+  }
+
+  @media (min-width: 50rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+    }
   }
 </style>

@@ -1,0 +1,60 @@
+---
+import { education } from '../data/resume';
+
+/** GPA first, school second. Coursework is on /resume. */
+---
+
+<div class="edu">
+  {
+    education.map((ed) => (
+      <div class="edu__cell">
+        <p class="edu__gpa">
+          {ed.gpa}
+          <span> / 4.00 {ed.gpaLabel}</span>
+        </p>
+        <h3>{ed.school}</h3>
+        <p class="edu__facts">
+          {ed.credential}
+          <br />
+          {ed.dates}
+        </p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .edu {
+    width: 100%;
+    display: grid;
+    gap: 2.5rem var(--col-gap);
+  }
+
+  .edu__gpa {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin-bottom: 1rem;
+  }
+
+  .edu__gpa span {
+    font-size: var(--fs-body);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+
+  .edu__facts {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 50rem) {
+    .edu {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -5,6 +5,10 @@ stack: [Linux, nginx, Cloudflare Tunnel, launchd, GitHub Actions]
 role: Sole operator
 dates: Jun 2026 – Present
 status: Live
+summary: Both Quant Labs products run off my own Linux hardware behind a Cloudflare Tunnel. There is no cloud provider in the path and no hosting bill.
+stats:
+  - { value: '2', label: live production sites }
+  - { value: $0, label: cloud hosting cost }
 featured: false
 order: 4
 ---

@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectFigure from './ProjectFigure.astro';
+
+/** A project as a picture and one line. The whole tile is the link. */
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  wide?: boolean;
+  as?: 'h2' | 'h3';
+}
+
+const { project, wide = false, as: Heading = 'h3' } = Astro.props;
+---
+
+<article class:list={['tile', 'reveal', wide && 'tile--wide']}>
+  <div class="tile__figure">
+    <ProjectFigure slug={project.id} />
+  </div>
+  <Heading class="tile__title">
+    <a href={`/projects/${project.id}`}>{project.data.title}</a>
+  </Heading>
+  <p class="tile__line">{project.data.tagline}</p>
+</article>
+
+<style>
+  .tile {
+    position: relative;
+    min-width: 0;
+  }
+
+  .tile__figure {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    transition: border-color 250ms var(--ease);
+  }
+
+  .tile:hover .tile__figure,
+  .tile:focus-within .tile__figure {
+    border-color: var(--ink);
+  }
+
+  .tile__title {
+    font-size: var(--fs-display);
+    letter-spacing: -0.015em;
+    margin-top: 1rem;
+  }
+
+  /* Stretched over the tile, so the picture is clickable without a second
+     link to the same page. */
+  .tile__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .tile__title a:hover {
+    color: inherit;
+  }
+
+  .tile__line {
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  @media (min-width: 50rem) {
+    .tile--wide {
+      grid-column: 1 / -1;
+    }
+
+    .tile--wide .tile__figure {
+      aspect-ratio: 16 / 6;
+    }
+  }
+</style>

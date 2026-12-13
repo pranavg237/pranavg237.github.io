@@ -1,0 +1,226 @@
+---
+import type { Job } from '../data/resume';
+import JobBody from './JobBody.astro';
+
+/**
+ * Records as bars on one shared time axis. Each row says what the thing was in
+ * a line; opening it gives the same full account /resume prints. Native
+ * <details>, so it works without JavaScript and stays searchable.
+ */
+
+interface Props {
+  jobs: readonly Job[];
+}
+
+const { jobs } = Astro.props;
+
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+/** Months since year 0. `end` months count through their last day. */
+const month = (s: string) => {
+  const [m, y] = s.trim().split(' ');
+  const i = MONTHS.indexOf(m);
+  if (i < 0 || !Number(y)) throw new Error(`Timeline: cannot read date "${s}"`);
+  return Number(y) * 12 + i;
+};
+
+/** The university goes without saying in a narrow column. /resume keeps it. */
+const shortOrg = (org: string) =>
+  org.replace(/, (University of Illinois|Gies College of Business)$/, '');
+
+const today = new Date();
+const START = month('Aug 2022');
+const END = today.getUTCFullYear() * 12 + today.getUTCMonth() + 1;
+const pct = (m: number) => ((m - START) / (END - START)) * 100;
+
+const rows = jobs.map((job) => {
+  const [from, to] = job.dates.split('–');
+  const left = pct(month(from));
+  const current = to.trim() === 'Present';
+  const right = current ? 100 : pct(month(to) + 1);
+  return { job, left, width: right - left, current };
+});
+
+const years: { year: number; left: number }[] = [];
+for (let y = 2023; y * 12 < END - 2; y++) years.push({ year: y, left: pct(y * 12) });
+---
+
+<div class="tl">
+  <div class="tl__axis tnum" aria-hidden="true">
+    <div>{years.map((y) => <span style={`left:${y.left}%`}>{y.year}</span>)}</div>
+  </div>
+  {
+    rows.map(({ job, left, width, current }) => (
+      <details class="tl__row reveal">
+        <summary>
+          <div class="tl__who">
+            <h3>{job.role}</h3>
+            <p>{shortOrg(job.org)}</p>
+          </div>
+          <div class="tl__what">
+            <div class="tl__track" aria-hidden="true">
+              {years.map((y) => <i style={`left:${y.left}%`} />)}
+              <b class:list={[current && 'is-current']} style={`left:${left}%;width:${width}%`} />
+            </div>
+            <p class="tl__short">{job.short}</p>
+            <p class="tl__dates tnum">{job.dates}</p>
+          </div>
+          <span class="tl__mark" aria-hidden="true" />
+        </summary>
+        <div class="tl__body">
+          <JobBody job={job} />
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .tl {
+    --who: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .tl__axis {
+    display: none;
+  }
+
+  .tl__row {
+    border-top: 1px solid var(--hairline);
+  }
+
+  summary {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.1rem 2rem 1.25rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tl__who p,
+  .tl__dates {
+    color: var(--muted);
+    font-family: var(--font-sans);
+  }
+
+  .tl__track {
+    position: relative;
+    height: 14px;
+  }
+
+  .tl__track::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .tl__track i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--hairline);
+  }
+
+  /* Finished things are grey, current ones are ink. */
+  .tl__track b {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--muted);
+    opacity: 0.55;
+    transform-origin: left;
+    transition: opacity 250ms var(--ease);
+  }
+
+  .tl__track b.is-current {
+    background: var(--ink);
+    opacity: 1;
+  }
+
+  summary:hover .tl__track b {
+    opacity: 1;
+  }
+
+  .tl__short {
+    margin-top: 0.7rem;
+  }
+
+  .tl__dates {
+    font-size: var(--fs-label);
+    margin-top: 0.15rem;
+  }
+
+  /* Plus, turning into a minus. */
+  .tl__mark {
+    position: absolute;
+    right: 2px;
+    top: 1.45rem;
+    width: 13px;
+    height: 13px;
+    background:
+      linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center / 1.5px 100% no-repeat;
+    transition: background-size 250ms var(--ease);
+  }
+
+  details[open] .tl__mark {
+    background-size:
+      100% 1.5px,
+      1.5px 0;
+  }
+
+  .tl__body {
+    max-width: var(--measure);
+    padding-bottom: 2.25rem;
+  }
+
+  .tl__body > :global(* + *) {
+    margin-top: 0.9rem;
+  }
+
+  @media (min-width: 50rem) {
+    .tl {
+      --who: 210px;
+    }
+
+    .tl__axis {
+      display: grid;
+      grid-template-columns: var(--who) minmax(0, 1fr);
+      gap: 30px;
+      padding-right: 3rem;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: var(--fs-small);
+    }
+
+    .tl__axis div {
+      grid-column: 2;
+      position: relative;
+      height: 1.6rem;
+    }
+
+    .tl__axis span {
+      position: absolute;
+      transform: translateX(-50%);
+    }
+
+    summary {
+      grid-template-columns: var(--who) minmax(0, 1fr);
+      gap: 30px;
+      padding-right: 3rem;
+    }
+
+    .tl__track {
+      margin-top: 4px;
+    }
+
+    .tl__body {
+      margin-left: calc(var(--who) + 30px);
+    }
+  }
+</style>

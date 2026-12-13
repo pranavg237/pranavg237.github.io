@@ -1,0 +1,81 @@
+---
+import { skills, type SkillTier } from '../data/resume';
+
+/**
+ * Skills by self-rated level, where the level sets the type size. /resume has
+ * the same list by category with the parentheticals kept.
+ */
+const levels: SkillTier['level'][] = ['advanced', 'intermediate', 'beginner'];
+const byLevel = levels.map((level) => ({
+  level,
+  items: skills
+    .flatMap((g) => g.tiers.filter((t) => t.level === level))
+    .flatMap((t) => t.items)
+    .map((s) => s.replace(/\s*\(.*\)$/, '')),
+}));
+---
+
+<dl class="levels">
+  {
+    byLevel.map(({ level, items }) => (
+      <div class={`levels__row levels__row--${level}`}>
+        <dt>{level}</dt>
+        <dd>
+          <ul>
+            {items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .levels {
+    width: 100%;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  dt {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
+    text-transform: capitalize;
+    margin-bottom: 0.35rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 0.9em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .levels__row--advanced ul {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .levels__row--intermediate ul {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+  }
+
+  .levels__row--beginner ul {
+    font-size: var(--fs-body);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+</style>

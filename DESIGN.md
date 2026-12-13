@@ -16,6 +16,15 @@ The design brief for pranavg237.github.io.
 
 ---
 
+> **Second revision, 13 Dec 2026.** Pranav asked for something more visual with
+> far less text. The palette, the type and the hairlines stayed. What changed:
+> the home page is full width and opens on the one-liner at 76px beside the
+> portrait; numbers are set large; every project has a picture; `/experience`
+> is a timeline whose rows open; and long write-ups sit behind one click. §10
+> has the rules. Where an older section disagrees with §10, §10 wins.
+
+---
+
 ## 1. Palette
 
 Black, white, and one grey. There is no accent colour and no hue anywhere on the site — the reference has none, and adding one would be the single loudest thing on the page.
@@ -237,12 +246,12 @@ Unchanged by the restyle. One job per page. If a sentence doesn't serve the job,
 
 | Page | Job |
 |---|---|
-| `/` | 60 seconds. What he's doing now, three proofs, links out. The identity and contact details are in the masthead and rail, so the page opens straight into the record. |
-| `/about` | The why. 150–250 words, first person, Carrollton to UIUC, why finance and CS together. Plus the short "outside of work" list. |
-| `/experience` | The full record for someone who's already interested — work, leadership, education, skills, awards. |
-| `/projects` | Four projects, dated, one line each. |
-| `/projects/[slug]` | Depth for one thing. What it is → why I built it → what I built → results → links. |
-| `/resume` | Get the PDF. Plus an inline summary that mirrors it, for anyone who won't download a file. The PDF is **linked, not embedded** — see below. |
+| `/` | 60 seconds. Who he is at full size, four numbers, three projects as pictures, links out. No rail. |
+| `/about` | The why, in about 60 words next to a large portrait. Plus the short "outside of work" list. |
+| `/experience` | The record at a glance: bars on a time axis, one line each, opening to the full account. |
+| `/projects` | Four projects, a picture and one line each. |
+| `/projects/[slug]` | Picture, numbers, two sentences. The full write-up is one click down. |
+| `/resume` | Get the PDF. Plus the complete record in HTML, the one page where nothing is shortened or folded away. The PDF is **linked, not embedded** — see below. |
 | `/writing` | Scaffolded, unlinked, empty until there's a real post. |
 | `/404` | Say what happened, link home. |
 
@@ -253,3 +262,37 @@ affordance, and a three-page document in a fixed-height frame on a 375px screen
 is unreadable even where it does render. So `/resume` links the PDF and carries
 the full record inline as real HTML, which is better than an embed for
 search engines, screen readers and anyone on a phone alike.
+
+---
+
+## 10. Pictures and text
+
+**A picture has to be evidence.** No stock art, no decoration. Each project's
+figure says something true about it, and they live in `ProjectFigure.astro`,
+keyed by slug:
+
+| Project | Figure |
+|---|---|
+| EarlyDMV | A screenshot of the live site (`src/assets/projects/earlydmv.png`). Retake it when the site changes: 1160 x 725 at 2x. |
+| Protestly | Thirty houses, one per homeowner represented. If the count changes, change the grid. |
+| MA crossover backtester | Real SPY closes with the two averages. On its own page the windows are sliders. |
+| Self-hosted infrastructure | The path a request takes. |
+
+Colour arrives only through photographs and screenshots. The interface itself
+is still black, white and one grey.
+
+**Where the chart's numbers come from.** `src/data/spy.json` is dividend-adjusted
+SPY, 2005-01-03 to 2025-08-29 plus 250 days of warm-up, taken from the snapshot
+committed in `quant-projects/ma-crossover-backtest`. The sliders report only
+signal counts and time held, because picking windows by their return would be
+the look-ahead bias the write-up warns about. The returns and drawdowns beside
+it are the engine's published 50 / 200 results.
+
+**Text budget.** Anything visible without a click is one line, or two sentences
+on a project page. The full accounts are unchanged and still in the HTML, inside
+native `<details>`, so search engines and find-in-page reach them.
+
+**Large numerals use proportional figures.** Tabular ones put a digit's width
+around the decimal point, so 4.00 reads as "4 . 00".
+
+**On a phone the rail follows the content**, so a page opens on its subject.

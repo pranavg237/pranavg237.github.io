@@ -110,7 +110,7 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="shell">
-      <header class="masthead">
+      <header class:list={['masthead', home && 'masthead--home']}>
         <Id class="masthead__id">
           <a class="masthead__name mask" href="/"><span>{profile.name},</span></a>
           <span class="masthead__title mask"><span>{profile.title}</span></span>
@@ -134,15 +134,32 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
             </ul>
           </nav>
           <ThemeToggle />
-          <a class="avatar" href="/about" aria-label={`About ${profile.name}`}>
-            <Image src={avatar} alt="" width={72} height={72} loading="eager" />
-          </a>
+          {/* The home page already has the full portrait. */}
+          {
+            !home && (
+              <a class="avatar" href="/about" aria-label={`About ${profile.name}`}>
+                <Image src={avatar} alt="" width={72} height={72} loading="eager" />
+              </a>
+            )
+          }
         </div>
       </header>
 
-      <div class="columns">
-        <aside class="rail" aria-label="Contact">
-          <p class="rail__lede">{profile.oneLiner}</p>
+      <div class:list={['columns', home && 'columns--home']}>
+        <main class="content" id="main">
+          <slot />
+        </main>
+
+        {/*
+          After the content in source order, so on a phone a page opens on what
+          it is about. From 800px it sits on the left. The home page states the
+          one-liner at full size and puts the links in a row underneath instead.
+        */}
+        <aside
+          class:list={['rail', home && 'rail--row']}
+          aria-label="Contact"
+        >
+          {!home && <p class="rail__lede">{profile.oneLiner}</p>}
           <ul class="rail__links">
             {
               links.map((l, i) => (
@@ -165,10 +182,6 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
             }
           </ul>
         </aside>
-
-        <main class="content" id="main">
-          <slot />
-        </main>
       </div>
 
       <Footer />
@@ -242,9 +255,7 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
   .masthead__right {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    /* The nav wraps before the toggle does. */
-    flex-wrap: wrap;
+    gap: 0.75rem;
     width: 100%;
     justify-content: space-between;
   }
@@ -252,6 +263,7 @@ const isExternal = (href: string) => !href.startsWith('/') || href.endsWith('.pd
   @media (min-width: 50rem) {
     .masthead__right {
       width: auto;
+      gap: 1rem;
       justify-content: flex-end;
     }
   }

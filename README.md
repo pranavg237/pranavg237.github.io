@@ -54,6 +54,9 @@ stack: [Python, Django, nginx]
 role: Sole developer
 dates: Jun 2026 – Present
 status: Live
+summary: Two sentences at most. The only prose shown before the write-up is opened.
+stats:                         # optional, set large under the picture
+  - { value: 2 weeks, label: 'cut from the wait, on average' }
 links:
   live: https://example.com    # all three are optional
   repo: https://github.com/...
@@ -73,8 +76,9 @@ Those five headings, in that order, are the house format. `featured: true`
 surfaces it on the home page; the home page shows featured projects sorted by
 `order`.
 
-Screenshots go in `public/projects/<slug>/`. Reference them as
-`/projects/<slug>/name.png`.
+The project's picture is set in `src/components/ProjectFigure.astro`, keyed by
+slug. See `DESIGN.md` §10. Extra screenshots inside the write-up go in
+`public/projects/<slug>/`, referenced as `/projects/<slug>/name.png`.
 
 ## Add a post
 

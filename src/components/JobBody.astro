@@ -1,0 +1,66 @@
+---
+import type { Job } from '../data/resume';
+
+/** The full account of one record. Shared by Entry and Timeline. */
+
+interface Props {
+  job: Job;
+  subAs?: 'h4' | 'h5';
+}
+
+const { job, subAs: SubHeading = 'h4' } = Astro.props;
+---
+
+{job.summary && <p>{job.summary}</p>}
+{
+  job.bullets.length > 0 && (
+    <ul class="bullets">
+      {job.bullets.map((b) => (
+        <li>{b}</li>
+      ))}
+    </ul>
+  )
+}
+{
+  job.subRoles?.map((sub) => (
+    <div class="sub">
+      <SubHeading class="sub__name">
+        {sub.href ? (
+          <a class="ext" href={sub.href} target="_blank" rel="noopener">
+            {sub.name}
+          </a>
+        ) : (
+          sub.name
+        )}
+      </SubHeading>
+      <p class="sub__summary">{sub.summary}</p>
+      <ul class="bullets">
+        {sub.bullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
+<style>
+  /* A product inside the company that owns it. Indented against a hairline
+     rather than boxed. */
+  .sub {
+    margin-top: 1.75rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .sub > * + * {
+    margin-top: 0.6rem;
+  }
+
+  .sub__name {
+    font-size: var(--fs-body);
+  }
+
+  .sub__summary {
+    color: var(--muted);
+  }
+</style>

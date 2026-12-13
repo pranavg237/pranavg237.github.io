@@ -1,0 +1,237 @@
+---
+import spy from '../../data/spy.json';
+import { draw, W, H } from '../../lib/crossover';
+
+/**
+ * Real SPY closes (dividend-adjusted, log scale) with the two averages the
+ * backtester trades on. Shaded where the short average is above the long one,
+ * which is when the strategy holds. The data is the snapshot committed in the
+ * quant-projects repo.
+ *
+ * `interactive` adds the two sliders. Without JavaScript they stay hidden and
+ * the 50 / 200 drawing stands on its own.
+ */
+
+interface Props {
+  interactive?: boolean;
+}
+
+const { interactive = false } = Astro.props;
+const SHORT = 50;
+const LONG = 200;
+const d = draw(spy, SHORT, LONG);
+const days = spy.close.length - spy.warmup;
+
+const ticks = Object.entries(spy.years)
+  /* 2025 sits against the right edge, where its label would not fit. */
+  .filter(([y]) => Number(y) % 5 === 0 && Number(y) < 2025)
+  .map(([year, offset]) => ({ year, left: (offset / (days - 1)) * 100 }));
+---
+
+<div class="xover" data-crossover={interactive ? '' : undefined}>
+  <div class="xover__plot">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio="none"
+      role="img"
+      aria-label="SPY from 2005 to August 2025 with its 50 and 200 day moving averages. Shaded where the 50 day is above the 200 day."
+    >
+      <path class="held" data-path="held" d={d.held}></path>
+      <path class="price" data-path="price" d={d.price}></path>
+      <path class="long" data-path="long" d={d.long}></path>
+      <path class="short" data-path="short" d={d.short}></path>
+    </svg>
+  </div>
+  <div class="xover__axis tnum" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${t.left}%`}>{t.year}</span>)}
+  </div>
+
+  {
+    interactive && (
+      <div class="xover__controls" hidden>
+        <label>
+          <span>
+            Short average <output data-out="short">{SHORT}</output> days
+          </span>
+          <input type="range" min="5" max="100" step="5" value={SHORT} data-in="short" />
+        </label>
+        <label>
+          <span>
+            Long average <output data-out="long">{LONG}</output> days
+          </span>
+          <input type="range" min="110" max="250" step="5" value={LONG} data-in="long" />
+        </label>
+        <p class="xover__read" aria-live="polite">
+          Buys <b data-out="entries">{d.entries}</b> times, holds{' '}
+          <b data-out="held">{Math.round(d.heldShare * 100)}%</b> of days
+        </p>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  /* Only pages with the interactive chart pay for the price data. */
+  const el = document.querySelector<HTMLElement>('[data-crossover]');
+  if (el) {
+    const [{ draw }, { default: spy }] = await Promise.all([
+      import('../../lib/crossover'),
+      import('../../data/spy.json'),
+    ]);
+    const input = (k: string) =>
+      el.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const out = (k: string, v: string) => {
+      el.querySelector(`[data-out="${k}"]`)!.textContent = v;
+    };
+    const short = input('short');
+    const long = input('long');
+
+    const update = () => {
+      const d = draw(spy, short.valueAsNumber, long.valueAsNumber);
+      for (const k of ['held', 'short', 'long'] as const) {
+        el.querySelector(`[data-path="${k}"]`)!.setAttribute('d', d[k]);
+      }
+      out('short', short.value);
+      out('long', long.value);
+      out('entries', String(d.entries));
+      out('held', `${Math.round(d.heldShare * 100)}%`);
+    };
+
+    short.addEventListener('input', update);
+    long.addEventListener('input', update);
+    el.querySelector<HTMLElement>('.xover__controls')!.hidden = false;
+    /* The browser may have restored slider positions on reload. */
+    update();
+  }
+</script>
+
+<style>
+  .xover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .xover__plot {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+  }
+
+  .xover[data-crossover] .xover__plot {
+    flex: none;
+    aspect-ratio: 16 / 8;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+
+  .held {
+    fill: var(--ink);
+    opacity: 0.09;
+  }
+
+  .price {
+    stroke: var(--muted);
+    stroke-width: 1;
+    opacity: 0.75;
+  }
+
+  .short {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .long {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+
+  .xover__axis {
+    flex: none;
+    position: relative;
+    height: 1.9rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+
+  .xover__axis span {
+    position: absolute;
+    top: 0.45rem;
+    padding-left: 0.4rem;
+  }
+
+  .xover__axis span::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -0.45rem;
+    height: 0.6rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .xover__controls {
+    display: grid;
+    gap: 1rem 2rem;
+    padding: 1.1rem 1rem 1.2rem;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
+  }
+
+  .xover__controls[hidden] {
+    display: none;
+  }
+
+  .xover__controls label {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .xover__controls input {
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .xover__controls output,
+  .xover__read b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xover__read {
+    color: var(--muted);
+  }
+
+  .xover__read b {
+    color: var(--ink);
+  }
+
+  @media (min-width: 50rem) {
+    .xover__controls {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .xover__read {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

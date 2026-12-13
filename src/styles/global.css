@@ -281,6 +281,9 @@ time,
    ========================================================================== */
 
 .shell {
+  /* Photographs start slightly oversized before they settle. `clip`, not
+     `hidden`, so the rail can still stick. */
+  overflow-x: clip;
   max-width: var(--page-max);
   margin-inline: auto;
   padding: 20px 20px 10px;
@@ -291,7 +294,12 @@ time,
   flex-direction: column;
   align-items: flex-start;
   gap: 1.25rem;
-  padding-bottom: clamp(3.5rem, 11vw, 10rem);
+  padding-bottom: clamp(3rem, 8vw, 7rem);
+}
+
+/* The home page opens on its own statement, so it needs less of a run-up. */
+.masthead--home {
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 @media (min-width: 50rem) {
@@ -324,7 +332,7 @@ time,
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem 1.1rem;
+  gap: 0.35rem 0.95rem;
   list-style: none;
   padding: 0;
   font-family: var(--font-sans);
@@ -377,6 +385,7 @@ time,
 
 @media (min-width: 50rem) {
   .rail {
+    order: -1;
     position: sticky;
     top: 20px;
     padding-right: 10px;
@@ -417,6 +426,37 @@ time,
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: -0.005em;
+}
+
+/* Home: full width, with the links as a row of cells under the projects. */
+@media (min-width: 50rem) {
+  .columns--home {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .columns--home .content {
+    padding-left: 0;
+  }
+
+  .rail--row {
+    order: 0;
+    position: static;
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .rail--row .rail__links {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 0 var(--col-gap);
+  }
+
+  .rail--row .rail__link {
+    border-top-color: var(--rule);
+    padding-block: 18px;
+    font-size: var(--fs-label);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -510,7 +550,7 @@ time,
       these carry up to six long ones, so the account of the work gets the
       larger share and the facts column stops at a comfortable label width.
     */
-    grid-template-columns: minmax(180px, 1fr) minmax(300px, 1.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
     gap: 30px;
   }
 }
@@ -518,7 +558,7 @@ time,
 /* Rows whose left column is only a date do not need to reserve label width. */
 @media (min-width: 50rem) {
   .row {
-    grid-template-columns: minmax(140px, 0.6fr) minmax(300px, 2.4fr);
+    grid-template-columns: minmax(110px, 0.6fr) minmax(0, 2.4fr);
   }
 }
 
@@ -651,6 +691,23 @@ time,
   font-family: var(--font-sans);
   font-size: var(--fs-small);
   letter-spacing: -0.01em;
+}
+
+/* Project pictures, two to a row. */
+.tiles {
+  width: 100%;
+  display: grid;
+  gap: 3rem var(--col-gap);
+}
+
+@media (min-width: 50rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tiles + .more {
+  margin-top: 1.5rem;
 }
 
 /* A link that ends a section — "All projects", "the résumé". */
@@ -861,7 +918,8 @@ time,
 /* What rises: a section's own heading and any loose content in it, and the
    two columns of every record, the right one a beat behind the left. */
 .motion .section > .section__title,
-.motion .section__body > :not(.row, .entry),
+.motion .section__body > :not(.row, .entry, .reveal),
+.motion .reveal:not(img),
 .motion .row > *,
 .motion .entry > * {
   opacity: 0;
@@ -878,11 +936,33 @@ time,
 }
 
 .motion .section.is-in > .section__title,
-.motion .section.is-in > .section__body > :not(.row, .entry),
+.motion .section.is-in > .section__body > :not(.row, .entry, .reveal),
+.motion .reveal.is-in:not(img),
 .motion .row.is-in > *,
 .motion .entry.is-in > * {
   opacity: 1;
   transform: none;
+}
+
+/* Timeline bars grow along their axis; the houses are counted out. */
+.motion .tl__track b {
+  transform: scaleX(0);
+  transition: transform 1.3s var(--ease);
+  transition-delay: calc(var(--d, 0ms) + 200ms);
+}
+
+.motion .is-in .tl__track b {
+  transform: none;
+}
+
+.motion .reveal .house {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+  transition-delay: calc(var(--d, 0ms) + 300ms + var(--n) * 30ms);
+}
+
+.motion .reveal.is-in .house {
+  opacity: 1;
 }
 
 /* Photographs wipe up from the bottom edge and settle. */

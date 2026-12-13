@@ -1,13 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Row from '../components/Row.astro';
-import { now } from '../data/resume';
+import Stats from '../components/Stats.astro';
+import Tile from '../components/Tile.astro';
+import { profile, headline } from '../data/resume';
+import headshot from '../assets/headshot.jpg';
 
 const projects = (await getCollection('projects'))
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
+/* First sentence in ink, the rest in grey. */
+const [first, ...rest] = profile.oneLiner.split(/(?<=\.)\s/);
 ---
 
 <Base
@@ -16,36 +22,70 @@ const projects = (await getCollection('projects'))
   profilePage
   home
 >
-  {/* The name, the one-liner and the contact links live in the masthead and
-      the rail on every page, so the home page opens straight into the record. */}
-  <Section title="Now">
-    {
-      now.map((item) => (
-        <Row date={item.date}>
-          <p>{item.text}</p>
-        </Row>
-      ))
-    }
-  </Section>
+  {/* The name is the <h1> and lives in the masthead. */}
+  <div class="hero">
+    <p class="hero__line">{first} <span>{rest.join(' ')}</span></p>
+    <Image
+      class="hero__photo reveal"
+      src={headshot}
+      alt="Pranav Gillella"
+      widths={[320, 480, 720]}
+      sizes="(min-width: 50rem) 24vw, 100vw"
+      loading="eager"
+    />
+  </div>
 
-  <Section title="Selected projects">
-    {
-      projects.map((p) => (
-        <Row date={p.data.dates.split('–')[0].trim()}>
-          <h3 class="card__title">
-            <a href={`/projects/${p.id}`}>{p.data.title}</a>
-          </h3>
-          <p>{p.data.tagline}</p>
-          <ul class="chips">
-            {p.data.stack.slice(0, 4).map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
-        </Row>
-      ))
-    }
-    <Row>
-      <p class="more"><a href="/projects">All projects</a></p>
-    </Row>
+  <Stats items={headline} />
+
+  <div class="home-projects">
+  <Section title="Projects" gap="tight">
+    <div class="tiles">
+      {projects.map((p, i) => <Tile project={p} wide={i === 2} />)}
+    </div>
+    <p class="more"><a href="/projects">All projects</a></p>
   </Section>
+  </div>
 </Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2rem var(--col-gap);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .hero__line {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5.1vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .hero__line span {
+    color: var(--muted);
+  }
+
+  .hero__photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 10%;
+  }
+
+  .home-projects {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  @media (min-width: 50rem) {
+    .hero {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
+    .hero__photo {
+      aspect-ratio: auto;
+    }
+  }
+</style>

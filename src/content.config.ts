@@ -11,6 +11,11 @@ const projects = defineCollection({
     role: z.string(),
     dates: z.string(),
     status: z.string(),
+    /** What it is, in a sentence or two. The only prose shown before the write-up is opened. */
+    summary: z.string(),
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    /** Caption under the figure, where it needs one. */
+    caption: z.string().optional(),
     links: z
       .object({
         live: z.url().optional(),
