@@ -12,7 +12,6 @@ stats:
   - { value: $32K, label: cut from client tax bills }
   - { value: '30', label: homeowners represented at hearings }
   - { value: 100%, label: committed for a second cycle }
-caption: One house for each homeowner represented.
 featured: true
 order: 1
 tone: protestly

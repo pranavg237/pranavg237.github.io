@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import CrossoverChart from './figures/CrossoverChart.astro';
-import Houses from './figures/Houses.astro';
 import Infra from './figures/Infra.astro';
 import earlydmv from '../assets/projects/earlydmv.png';
+import protestly from '../assets/projects/protestly.png';
+import protestlyWide from '../assets/projects/protestly-wide.png';
 
 /**
  * The picture for each project, keyed by slug. Every one is evidence, not
- * decoration: the live product, a count, real prices, the real request path.
+ * decoration: the live products, real prices, the real request path.
  * A project with no entry here renders without a figure.
  */
 
@@ -15,6 +16,7 @@ interface Props {
   slug: string;
   interactive?: boolean;
   eager?: boolean;
+  /** The full-width lead tile. */
   wide?: boolean;
 }
 
@@ -33,7 +35,32 @@ const { slug, interactive = false, eager = false, wide = false } = Astro.props;
     />
   )
 }
-{slug === 'protestly' && <Houses wide={wide} />}
+{/* The lead tile is 16:6 on a desktop and 16:10 on a phone, so it carries a
+    capture for each and the hidden one is never downloaded. */}
+{
+  slug === 'protestly' && (
+    <Image
+      class:list={['shot', wide && 'shot--narrow']}
+      src={protestly}
+      alt="The Protestly site: Protest your property tax. Pay only if it drops."
+      widths={[480, 960, 1400, 2000]}
+      sizes="(min-width: 50rem) 65vw, 100vw"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  )
+}
+{
+  slug === 'protestly' && wide && (
+    <Image
+      class="shot shot--wide"
+      src={protestlyWide}
+      alt="The Protestly site: Protest your property tax. Pay only if it drops."
+      widths={[960, 1400, 2000, 2800]}
+      sizes="100vw"
+      loading="lazy"
+    />
+  )
+}
 {slug === 'ma-crossover-backtest' && <CrossoverChart interactive={interactive} />}
 {slug === 'self-hosted-infra' && <Infra />}
 
@@ -43,5 +70,19 @@ const { slug, interactive = false, eager = false, wide = false } = Astro.props;
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  .shot--wide {
+    display: none;
+  }
+
+  @media (min-width: 50rem) {
+    .shot--wide {
+      display: block;
+    }
+
+    .shot--narrow {
+      display: none;
+    }
   }
 </style>

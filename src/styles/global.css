@@ -1002,7 +1002,7 @@ time,
   transform: none;
 }
 
-/* Timeline bars grow along their axis; the houses are counted out. */
+/* Timeline bars grow along their axis. */
 .motion .tl__track b {
   transform: scaleX(0);
   transition: transform 1.3s var(--ease);
@@ -1011,16 +1011,6 @@ time,
 
 .motion .is-in .tl__track b {
   transform: none;
-}
-
-.motion .reveal .house {
-  opacity: 0;
-  transition: opacity 400ms ease-out;
-  transition-delay: calc(var(--d, 0ms) + 300ms + var(--n) * 30ms);
-}
-
-.motion .reveal.is-in .house {
-  opacity: 1;
 }
 
 /* Photographs wipe up from the bottom edge and settle. */

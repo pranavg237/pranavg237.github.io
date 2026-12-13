@@ -278,7 +278,7 @@ keyed by slug:
 | Project | Figure |
 |---|---|
 | EarlyDMV | A screenshot of the live site (`src/assets/projects/earlydmv.png`). Retake it when the site changes: 1160 x 725 at 2x. |
-| Protestly | Thirty houses, one per homeowner represented. If the count changes, change the grid. |
+| Protestly | A screenshot of `theqntlabs.com` in two shapes: `protestly.png` (1280 x 800) and `protestly-wide.png` (1600 x 600, the lead tile), both at 2x. Retake both when the site changes. |
 | MA crossover backtester | Real SPY closes with the two averages. On its own page the windows are sliders. |
 | Self-hosted infrastructure | The path a request takes. |
 
