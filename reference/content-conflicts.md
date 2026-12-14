@@ -402,3 +402,8 @@ of both PDFs matches the .docx files exactly.
 Second revision the same evening: the one-pager's SIG-ICPC line, the master's
 backtester link and its spring coursework were corrected by Pranav. Both PDFs are
 now his own exports, unmodified, and nothing is left open.
+
+Third revision, the same evening: 2nd of 10 teams in the IVCA Shark Tank pitch
+competition. The one-pager is Pranav's own export. The master came as .docx only,
+so its new lines were added to the previous PDF export (last page, in Arial); the
+text matches the .docx exactly. Replace it with a fresh export when there is one.

@@ -258,7 +258,7 @@ export const leadership: readonly Job[] = [
   },
   {
     org: 'Illini Venture Capital Association, University of Illinois',
-    short: '8-week venture capital bootcamp and live projects with partner firms.',
+    short: '8-week venture capital bootcamp. Placed 2nd of 10 teams in its Shark Tank pitch competition.',
     role: 'Analyst',
     dates: 'Sep 2026 – Present',
     location: 'Champaign, IL',
