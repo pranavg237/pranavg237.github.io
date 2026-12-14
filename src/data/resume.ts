@@ -128,12 +128,12 @@ export const experience: readonly Job[] = [
   {
     org: 'Quant Labs LLC',
     tones: ['protestly', 'earlydmv'],
-    short: 'I built both products and run them myself. $9K in the first 3 months.',
+    short: 'I run both products myself and build them with Claude Code. $9K in the first 3 months.',
     role: 'Founder & CEO',
     dates: 'Jun 2026 – Present',
     location: 'Carrollton, TX',
     summary:
-      'My company. It has two products, and I do all of it myself: the code, the servers, payments, legal and marketing. It made $9K in the first 3 months.',
+      'My company. It has two products and I run all of it myself, including hosting, payments, legal and marketing. I build the software with Claude Code. It made $9K in the first 3 months.',
     bullets: [
       'Wrote the Terms of Service, Privacy Policy and Refund Policy for both products myself.',
       'Find the customers, send the bills and handle support for both.',
@@ -145,12 +145,12 @@ export const experience: readonly Job[] = [
         tone: 'earlydmv',
         href: 'https://earlydmv.com',
         summary:
-          'A paid service that gets people an earlier Texas DPS driver license appointment. I started it and wrote all of the code.',
+          'A paid service that gets people an earlier Texas DPS driver license appointment. I started it and built it with Claude Code.',
         bullets: [
           'Got 10 customers in the first 2 months an appointment 2 weeks sooner on average.',
-          'Built it alone in Django and HTMX, with Stripe checkout, Apple Pay and automatic emails.',
-          'Set up automatic deploys with GitHub Actions on my own runners. Fixed problems on the live site, like nginx blocking Stripe webhooks with 405 errors and Apple Pay not verifying the domain.',
-          'Rebuilt and renamed it from my first version, SlotFinder, which was split across three repositories.',
+          'Built it on my own using Claude Code, with Stripe checkout, Apple Pay and automatic emails.',
+          'Set up automatic deploys with GitHub Actions. Used Claude Code to debug the live site when Stripe webhooks were blocked and Apple Pay would not verify the domain.',
+          'Rebuilt and renamed it from my first version, SlotFinder.',
           'Made an animated demo and promoted it on TikTok, Instagram, Facebook and printed flyers.',
         ],
       },
@@ -163,8 +163,8 @@ export const experience: readonly Job[] = [
         bullets: [
           'Represented 30 homeowners in Appraisal Review Board video hearings. They saved $32K on their tax bills and I earned $8K in fees.',
           'All 30 committed to a second year after the first full season.',
-          'Built 4 Claude skills that pull the appraisal data, put together the 6-page evidence packet, file the protest online, check counter-offers and prep me for hearings.',
-          'Designed a client portal with a 3-step sign-up, a status dashboard, an admin panel and automatic invoices. The savings math accounts for the homestead cap.',
+          'Built 4 Claude agent skills that pull the appraisal data, put together the 6-page evidence packet, file the protest online, check counter-offers and prep me for hearings.',
+          'Designed a client portal and built it with Claude Code. It has a 3-step sign-up, a status dashboard, an admin panel and automatic invoices.',
           'Filed protests using comparable sales, equity and market trends under Texas Tax Code 41.41, 41.43 and 23.01.',
           'Working on my Texas real estate license and TDLR property tax consultant license, and expanding to Collin, Tarrant and Dallas counties.',
         ],
@@ -223,18 +223,18 @@ export const projects: readonly Job[] = [
     dates: 'Jun 2026 – Present',
     bullets: [
       'Run both business sites on my own Linux hardware behind a Cloudflare Tunnel, so hosting costs $0.',
-      'Set up nginx, TLS and GitHub Actions runners for deploys.',
+      'Set up nginx, TLS and GitHub Actions deploys using Claude Code.',
     ],
   },
   {
     org: 'Python, Alpaca Markets API',
     tones: ['backtester'],
-    short: 'A backtester I wrote from scratch, metrics included.',
+    short: 'A trading strategy backtester I built in Python with Claude.',
     role: 'MA Crossover Backtesting Engine',
     dates: 'Mar 2026 – Present',
     bullets: [
-      'Built a moving average crossover backtester in Python that handles the signals, position sizes, trading costs and the full equity curve.',
-      'Wrote the Sharpe ratio, max drawdown and win rate myself instead of using a backtesting library.',
+      'Built a moving average crossover backtester in Python with Claude. It handles the signals, position sizes, trading costs and the full equity curve.',
+      'It calculates the Sharpe ratio, max drawdown and win rate without a backtesting library.',
       'Ran it on a $100K paper portfolio through Alpaca. That is simulated money, not real money.',
       'Used walk-forward optimization to pick the averages, so the test never gets to see the future.',
       'Adding a Fama-French factor model next, while I work through Joshi’s quant interview guide.',
@@ -356,22 +356,13 @@ export const awards: readonly Award[] = [
 
 /* -------------------------------------------------------------------------- */
 
-/** Levels are Pranav's own, verbatim from the 10 Sep 2026 master. */
+/** Levels are Pranav's own, from the master résumé of 13 Dec 2026. */
 export const skills: readonly SkillGroup[] = [
   {
     name: 'Languages',
     tiers: [
       { level: 'advanced', items: ['Python', 'numpy', 'pandas', 'matplotlib'] },
       { level: 'intermediate', items: ['Java'] },
-    ],
-  },
-  {
-    name: 'Frameworks',
-    tiers: [
-      {
-        level: 'beginner',
-        items: ['Django', 'HTMX', 'React', 'Next.js', 'Playwright'],
-      },
     ],
   },
   {
@@ -384,7 +375,7 @@ export const skills: readonly SkillGroup[] = [
           'nginx',
           'Cloudflare Tunnel',
           'GitHub Actions (self-hosted runners)',
-          'Git/GitHub',
+          'Git',
         ],
       },
     ],
@@ -392,10 +383,11 @@ export const skills: readonly SkillGroup[] = [
   {
     name: 'Tools & APIs',
     tiers: [
+      { level: 'advanced', items: ['Claude Code', 'Claude agent skills'] },
       { level: 'intermediate', items: ['Stripe (incl. Apple Pay)'] },
       {
         level: 'beginner',
-        items: ['Alpaca Markets API', 'Claude API', 'Claude Code', 'Chrome MCP'],
+        items: ['Alpaca Markets API', 'Chrome MCP'],
       },
     ],
   },

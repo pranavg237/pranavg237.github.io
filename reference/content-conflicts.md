@@ -420,3 +420,19 @@ Pranav confirms it.
 launchd is gone from the site and from `public/resume-full.pdf`: Pranav said it
 was not something they worked on. Do not add it back from an older résumé. The
 published full PDF therefore differs from the .docx by those two mentions.
+
+## AI credited, unfamiliar skills removed — 13 Dec 2026, 7 PM résumés
+
+Pranav: "a lot of the skills and framework stuff were stuff that i didnt know and
+also i did use ai on a lot more stuff". Do not restore any of this from an older
+résumé.
+
+- Removed: Django, HTMX, React, Next.js, Playwright, Claude API, the nginx 405
+  detail, the three-repository detail, "full-stack developer", cap-aware math.
+- Added: Claude Code and Claude agent skills (advanced). EarlyDMV, the Protestly
+  portal, the hosting setup and the backtester all say they were built with Claude.
+- "From scratch" and "wrote it myself" are gone for anything built with Claude.
+
+Open: both new résumés dropped the IVCA Shark Tank placement added an hour
+earlier, going back to the older bullet word for word. Probably edited from an
+older copy. The site pages keep the award; the PDFs are Pranav's files as sent.

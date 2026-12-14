@@ -1,7 +1,7 @@
 ---
 title: Protestly
 tagline: Property tax protests for homeowners in Denton County.
-stack: [Python, Claude API, Playwright, Chrome MCP, nginx, Cloudflare Tunnel]
+stack: [Python, Claude Code, Claude agent skills, Chrome MCP, nginx, Cloudflare Tunnel]
 role: I started it and I am the property tax consultant
 dates: Jun 2026 – Present
 status: Live
@@ -27,20 +27,16 @@ It has been through one full protest season so far. You can get an estimate at [
 
 ## How it works
 
-I built four Claude skills, one for each part of a protest:
+I built four Claude agent skills, one for each part of a protest:
 
 - **DCP** pulls the property and the comparable homes from the Denton Central Appraisal District (DCAD).
 - **Protest** puts together a 6-page evidence packet and files it on the county website.
 - **Counter-Offer** compares what the county offers against the savings I expect, so I know whether to accept it or go to the hearing.
 - **ARB Prep** gets me ready to argue the case in front of the Appraisal Review Board.
 
-The data comes in through Chrome MCP, and Playwright does the filing, so I do not have to file each protest by hand.
+The data comes in through Chrome MCP, and the filing is automated too, so I do not have to file each protest by hand.
 
-I also designed a portal for clients. They sign up in three steps and can check where their protest is on a dashboard. I get an admin panel, and invoices go out automatically.
-
-## The hard part
-
-Getting the savings number right. Texas limits how much the taxable value of your main home can go up each year, so the market value and the value you pay taxes on can be two different numbers. Lowering the first one does not always lower the bill. If I ignored that, I would be promising people savings they would never see.
+I also designed a portal for clients and built it with Claude Code. They sign up in three steps and can check where their protest is on a dashboard. I get an admin panel, and invoices go out automatically.
 
 ## Results
 
@@ -53,4 +49,4 @@ Getting the savings number right. Texas limits how much the taxable value of you
 
 I am working on my Texas real estate license and my TDLR property tax consultant license through Aceable. I am also expanding to Collin, Tarrant and Dallas counties.
 
-I designed the system to handle 2,000+ clients. That is the goal, not where it is today.
+I am planning for it to support 2,000+ clients. That is the goal, not where it is today.

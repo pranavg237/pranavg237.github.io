@@ -1,7 +1,7 @@
 ---
 title: Moving average backtester
-tagline: Tests a simple trading strategy on past prices. I wrote it from scratch in Python.
-stack: [Python, numpy, pandas, matplotlib, Alpaca Markets API]
+tagline: Tests a simple trading strategy on past prices. I built it in Python with Claude.
+stack: [Python, Claude, numpy, pandas, matplotlib, Alpaca Markets API]
 role: A project I work on by myself
 dates: Mar 2026 – Present
 status: In progress
@@ -21,9 +21,9 @@ tone: backtester
 
 You give it a short and a long moving average, and it shows how trading on them would have gone. It decides when to buy and sell, sizes each position, takes out trading costs and tracks the account the whole way through.
 
-## Why I wrote it from scratch
+## How I built it
 
-There are libraries that do this already. I wrote the Sharpe ratio, the max drawdown and the win rate myself instead, so I know exactly how each number is calculated.
+I built it in Python with Claude. It does not use a backtesting library. It calculates the Sharpe ratio, the max drawdown and the win rate on its own.
 
 I also ran it on a **$100K paper portfolio** through Alpaca. That is simulated money, not real money.
 

@@ -1,7 +1,7 @@
 ---
 title: Self-hosted web infrastructure
 tagline: Both of my businesses run on hardware I own.
-stack: [Linux, nginx, Cloudflare Tunnel, GitHub Actions]
+stack: [Linux, nginx, Cloudflare Tunnel, GitHub Actions, Claude Code]
 role: I set it up and I run it
 dates: Jun 2026 – Present
 status: Live
@@ -20,9 +20,11 @@ tone: infra
 
 ## How it is set up
 
+I set this up using Claude Code.
+
 - **Cloudflare Tunnel** puts the sites on the internet without opening a port on my network.
 - **nginx** handles TLS and sends each request to the right app.
-- **GitHub Actions**, on my own runners, deploys new versions.
+- **GitHub Actions** deploys new versions automatically.
 
 ## The downside
 

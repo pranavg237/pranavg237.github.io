@@ -1,8 +1,8 @@
 ---
 title: EarlyDMV
 tagline: Gets you an earlier driver license appointment in Texas.
-stack: [Django, HTMX, Stripe, nginx, Cloudflare Tunnel, GitHub Actions]
-role: I started it, built it and run it
+stack: [Claude Code, Stripe, nginx, Cloudflare Tunnel, GitHub Actions]
+role: I started it and I run it
 dates: Jun 2026 – Present
 status: Live
 links:
@@ -23,23 +23,19 @@ If you need a driver license appointment at the Texas DPS, the first open one ca
 
 ## How I built it
 
-I did all of it: the code, the hosting, the payments, the legal pages and the marketing.
-
-**The app** is Django with HTMX. It did not need a big front end framework.
+I built it on my own using Claude Code. I also take care of the hosting, the payments, the legal pages and the marketing.
 
 **Payments** go through Stripe, including Apple Pay. Emails to customers go out automatically.
 
-**Hosting** is on my own Linux hardware behind a Cloudflare Tunnel, so I pay $0 for cloud hosting. I wrote more about that on the [hosting page](/projects/self-hosted-infra).
+**Hosting** is on my own Linux hardware behind a Cloudflare Tunnel, so I pay $0 for cloud hosting. There is more about that on the [hosting page](/projects/self-hosted-infra).
 
-**Deploys** run through GitHub Actions on my own runners.
+**Deploys** run automatically through GitHub Actions.
 
 ## What went wrong
 
-**Stripe webhooks.** Stripe sends my app a message when something happens with a payment. nginx was turning those messages away with a 405 error before they got to the app. I had to find that and fix it on the live site.
+**Payments.** Stripe sends the app a message when something happens with a payment, and those messages were getting blocked. Apple Pay also would not verify my domain. I debugged both on the live site with Claude Code.
 
-**Apple Pay.** Apple checks your domain before it lets you take payments. I had to debug that check on the live site too.
-
-**The first version.** This started as SlotFinder, which was split across three repositories: one for the interface, one for the API and one for the scheduler. I rebuilt it and renamed it EarlyDMV.
+**The first version.** This started out as SlotFinder. I rebuilt it and renamed it EarlyDMV.
 
 ## Results
 
