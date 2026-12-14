@@ -9,7 +9,7 @@ import headshot from '../assets/headshot.jpg';
 <Base
   title="About Pranav Gillella"
   profilePage
-  description="Pranav Gillella, from Carrollton, Texas to UIUC. Why I'm pairing finance with data science, and what I'm building toward."
+  description="I am Pranav Gillella. I grew up in Carrollton, Texas, I study finance and data science at UIUC, and I run Quant Labs LLC."
 >
   <Section title="About" as="h1" gap="tight">
     <div class="about">
@@ -24,25 +24,26 @@ import headshot from '../assets/headshot.jpg';
       />
       <div class="about__text">
         <p>
-          I grew up in Carrollton, Texas. Markets came first: in 2023 I won the
-          Stock Market Game. Code came second, through AP Computer Science.
+          I grew up in Carrollton, Texas. I got into markets first, and in 2023 I
+          won the Stock Market Game. Coding came later, through AP Computer
+          Science.
         </p>
         <p>
-          I run Quant Labs LLC, two products I built and operate alone. <a
+          I run Quant Labs LLC by myself. It has two products. <a
             class="toned"
             data-tone="protestly"
             href="/projects/protestly">Protestly</a
-          > files property tax protests and argues them at the appraisal review
-          board. <a
+          > protests property taxes for homeowners, all the way through the
+          hearing. <a
             class="toned"
             data-tone="earlydmv"
             href="/projects/earlydmv">EarlyDMV</a
-          > rebooks Texas DPS appointments into earlier slots.
+          > gets people an earlier appointment at the Texas DPS.
         </p>
         <p class="about__next">
-          I'm working toward quant research or trading. The <a
+          I want to work in quant research or trading. The <a
             href="/projects/ma-crossover-backtest">backtester</a
-          > is where that starts.
+          > is my first step.
         </p>
       </div>
     </div>
@@ -57,7 +58,7 @@ import headshot from '../assets/headshot.jpg';
   <Section gap="tight">
     {/* A sentence, so the links keep their underlines. */}
     <p class="prose">
-      More detail on <a href="/experience">experience and skills</a>, or the <a
+      You can also see my <a href="/experience">experience and skills</a> or my <a
         href="/resume">résumé</a
       >.
     </p>
@@ -90,6 +91,9 @@ import headshot from '../assets/headshot.jpg';
 
   .toned {
     color: var(--tone);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   .about__next {

@@ -129,7 +129,7 @@ const ogTree = h(
             marginTop: '26px',
             maxWidth: '760px',
           },
-          'Running Protestly and EarlyDMV while studying finance + data science at UIUC.',
+          'I run Protestly and EarlyDMV while I study finance and data science at UIUC.',
         ),
         h('div', { display: 'flex', height: '34px' }),
       ],

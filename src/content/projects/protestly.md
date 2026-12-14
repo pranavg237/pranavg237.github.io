@@ -1,17 +1,17 @@
 ---
 title: Protestly
-tagline: An automated property tax protest pipeline for Denton County homeowners.
+tagline: Property tax protests for homeowners in Denton County.
 stack: [Python, Claude API, Playwright, Chrome MCP, nginx, Cloudflare Tunnel]
-role: Founder and property tax consultant
+role: I started it and I am the property tax consultant
 dates: Jun 2026 – Present
 status: Live
 links:
   live: https://theqntlabs.com
-summary: Protestly pulls the appraisal data, builds the evidence packet, files the protest and argues it at the hearing. If the bill does not go down, the homeowner pays nothing.
+summary: I pull the appraisal data, build the evidence, file the protest and argue it at the hearing. If the tax bill does not go down, the homeowner pays nothing.
 stats:
-  - { value: $32K, label: cut from client tax bills }
-  - { value: '30', label: homeowners represented at hearings }
-  - { value: 100%, label: committed for a second cycle }
+  - { value: $32K, label: saved on tax bills }
+  - { value: '30', label: homeowners I represented at hearings }
+  - { value: 100%, label: committed to a second year }
 featured: true
 order: 1
 tone: protestly
@@ -19,44 +19,38 @@ tone: protestly
 
 ## What it is
 
-Denton County homeowners can protest their property appraisal every year, and most of them do not, because the process takes evidence they do not have and a hearing they do not want to sit through. Protestly does the whole thing: pulls the appraisal district data, builds the evidence packet, files through the eFile portal, evaluates the county's counter-offer, and argues the case at the Appraisal Review Board hearing.
+Every year, homeowners in Texas can protest what the county says their house is worth. Doing it yourself means finding evidence, filling out paperwork and going to a hearing. Protestly takes care of all of that for homeowners in Denton County.
 
-It runs on a no-win, no-fee contingency model — 25% of what I save the homeowner, and zero upfront cost. If the protest does not reduce the bill, the homeowner pays nothing.
+There is nothing to pay upfront. I charge 25% of what I save the homeowner. If the protest does not lower the bill, they pay nothing.
 
-The service is running and has been through a full protest season. Homeowners can get an estimate at [theqntlabs.com](https://theqntlabs.com).
+It has been through one full protest season so far. You can get an estimate at [theqntlabs.com](https://theqntlabs.com).
 
-## Why I built it
+## How it works
 
-A property tax protest is a document assembly problem wearing a legal costume. The evidence that wins — comparable sales, an equity analysis against similar properties, market trend data — is public record sitting in the Denton Central Appraisal District's system. The work is gathering it, formatting it the way the ARB expects, and showing up. All three are automatable up to the point where a human has to talk, and I wanted to find out how far up that line software could get.
+I built four Claude skills, one for each part of a protest:
 
-## What I built
+- **DCP** pulls the property and the comparable homes from the Denton Central Appraisal District (DCAD).
+- **Protest** puts together a 6-page evidence packet and files it on the county website.
+- **Counter-Offer** compares what the county offers against the savings I expect, so I know whether to accept it or go to the hearing.
+- **ARB Prep** gets me ready to argue the case in front of the Appraisal Review Board.
 
-**Four Claude agent skills**, each covering one stage of the protest:
+The data comes in through Chrome MCP, and Playwright does the filing, so I do not have to file each protest by hand.
 
-- **DCP** — pulls property and comparable data from DCAD.
-- **Protest** — assembles a 6-page evidence packet and submits it through the county eFile portal.
-- **Counter-Offer** — evaluates the county's counter-offer against the modeled savings and decides whether to accept or go to hearing.
-- **ARB Prep** — builds the hearing argument from the filed evidence.
+I also designed a portal for clients. They sign up in three steps and can check where their protest is on a dashboard. I get an admin panel, and invoices go out automatically.
 
-DCAD scraping runs through Chrome MCP. eFile portal submission is automated end to end with Playwright, which removes manual filing from the workflow entirely — that was the step that would otherwise cap how many clients one person can carry.
+## The hard part
 
-**Client portal.** A 3-step intake wizard, a color-coded status dashboard so a homeowner can see where their protest is without emailing me, and an admin panel. Behind it: a DCAD ingest pipeline, cap-aware savings math, and automated invoicing off the contingency fee.
-
-**Legal grounding.** Protests are filed under Texas Tax Code sections 41.41, 41.43 and 23.01, supported by comparable sales analysis, equity analysis and market trend data.
-
-### The hard part
-
-The savings math has to be cap-aware. Texas caps how much a homestead's assessed value can rise year over year, which means the assessed value and the market value are two different numbers, and a reduction in market value does not always reduce the tax bill. A naive calculation would promise savings on protests that could not produce any, and on a contingency model that means doing free work and telling the client a wrong number. Getting the cap logic right is what makes the fee honest.
+Getting the savings number right. Texas limits how much the taxable value of your main home can go up each year, so the market value and the value you pay taxes on can be two different numbers. Lowering the first one does not always lower the bill. If I ignored that, I would be promising people savings they would never see.
 
 ## Results
 
-- **30 Denton County homeowners** represented in online ARB video hearings.
-- **$32K** in client tax bill reductions.
-- **$8K** in contingency revenue.
-- **All 30 clients retained** for a second protest cycle — a 100% commitment rate after the first full season.
+- I represented **30 homeowners** in online hearings.
+- They saved **$32K** on their tax bills.
+- I earned **$8K** in fees.
+- **All 30** committed to a second year.
 
-## What's next
+## What is next
 
-I am working toward a Texas real estate license and a TDLR property tax consultant license through Aceable, both in progress, and expanding the pipeline to the Collin, Tarrant and Dallas appraisal districts.
+I am working on my Texas real estate license and my TDLR property tax consultant license through Aceable. I am also expanding to Collin, Tarrant and Dallas counties.
 
-The data model, storage layer, payments and email infrastructure were designed to hold up at 2,000+ clients. That is the design target the architecture was built against, not a client count it has reached.
+I designed the system to handle 2,000+ clients. That is the goal, not where it is today.

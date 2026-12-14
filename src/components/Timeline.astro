@@ -10,9 +10,11 @@ import JobBody from './JobBody.astro';
 
 interface Props {
   jobs: readonly Job[];
+  /** Use h2 when the section title above is the h1. */
+  as?: 'h2' | 'h3';
 }
 
-const { jobs } = Astro.props;
+const { jobs, as: Heading = 'h3' } = Astro.props as Props;
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 /** Months since year 0. `end` months count through their last day. */
@@ -61,7 +63,7 @@ for (let y = 2023; y * 12 < END - 2; y++) years.push({ year: y, left: pct(y * 12
       <details class="tl__row reveal">
         <summary>
           <div class="tl__who">
-            <h3>{job.role}</h3>
+            <Heading class="role">{job.role}</Heading>
             <p>{shortOrg(job.org)}</p>
           </div>
           <div class="tl__what">

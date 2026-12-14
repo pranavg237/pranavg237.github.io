@@ -407,3 +407,16 @@ Third revision, the same evening: 2nd of 10 teams in the IVCA Shark Tank pitch
 competition. The one-pager is Pranav's own export. The master came as .docx only,
 so its new lines were added to the previous PDF export (last page, in Arial); the
 text matches the .docx exactly. Replace it with a fresh export when there is one.
+
+## Site rewritten in plain language — 13 Dec 2026
+
+Same facts, simpler words. The project write-ups also lost details that no résumé
+or note supports: Pranav booking a DPS appointment himself, the exact nginx rule
+behind the 405s, the reasons given for leaving three repositories and for
+self-hosting, and "every reported result" being out of sample (the figures on the
+backtester page are for a fixed 50 / 200 day pair). Restore any of them only if
+Pranav confirms it.
+
+launchd is gone from the site and from `public/resume-full.pdf`: Pranav said it
+was not something they worked on. Do not add it back from an older résumé. The
+published full PDF therefore differs from the .docx by those two mentions.

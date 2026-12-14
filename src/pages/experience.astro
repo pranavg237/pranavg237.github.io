@@ -9,11 +9,11 @@ import { experience, projects, leadership } from '../data/resume';
 ---
 
 <Base
-  title="Experience — Pranav Gillella"
-  description="Pranav Gillella's experience: Quant Labs LLC, tutoring, self-directed quant and infrastructure projects, leadership, education, skills and awards."
+  title="Experience | Pranav Gillella"
+  description="What Pranav Gillella has worked on: Quant Labs LLC, tutoring, side projects, clubs, school, skills and awards."
 >
   <Section title="Experience" as="h1" gap="tight">
-    <Timeline jobs={experience} />
+    <Timeline jobs={experience} as="h2" />
   </Section>
 
   <Section title="Projects" gap="tight">
@@ -38,7 +38,7 @@ import { experience, projects, leadership } from '../data/resume';
 
   <Section gap="tight">
     <p class="prose">
-      Everything written out on one page: <a href="/resume">résumé</a>.
+      Want all the details? They are on my <a href="/resume">résumé</a>.
     </p>
   </Section>
 </Base>

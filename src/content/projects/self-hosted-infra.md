@@ -1,14 +1,14 @@
 ---
 title: Self-hosted web infrastructure
-tagline: Production hosting for two live businesses, on hardware I own.
-stack: [Linux, nginx, Cloudflare Tunnel, launchd, GitHub Actions]
-role: Sole operator
+tagline: Both of my businesses run on hardware I own.
+stack: [Linux, nginx, Cloudflare Tunnel, GitHub Actions]
+role: I set it up and I run it
 dates: Jun 2026 – Present
 status: Live
-summary: Both Quant Labs products run off my own Linux hardware behind a Cloudflare Tunnel. There is no cloud provider in the path and no hosting bill.
+summary: EarlyDMV and Protestly both run on my own Linux hardware behind a Cloudflare Tunnel, so I do not pay for hosting.
 stats:
-  - { value: '2', label: live production sites }
-  - { value: $0, label: cloud hosting cost }
+  - { value: '2', label: live sites }
+  - { value: $0, label: spent on cloud hosting }
 featured: true
 order: 3
 tone: infra
@@ -16,31 +16,14 @@ tone: infra
 
 ## What it is
 
-Both Quant Labs products — [EarlyDMV](/projects/earlydmv) and [Protestly](/projects/protestly) — run in production off self-managed local Linux hardware, behind a Cloudflare Tunnel. There is no cloud provider in the path and no hosting bill.
+[EarlyDMV](/projects/earlydmv) and [Protestly](/projects/protestly) are both live, and both run on hardware I own instead of a cloud provider. Hosting costs me $0.
 
-## Why I built it
+## How it is set up
 
-Two reasons, and the second is the real one.
+- **Cloudflare Tunnel** puts the sites on the internet without opening a port on my network.
+- **nginx** handles TLS and sends each request to the right app.
+- **GitHub Actions**, on my own runners, deploys new versions.
 
-The first is cost. A student running two businesses at $0 hosting spend keeps the margin on early revenue instead of handing it to a platform.
+## The downside
 
-The second is that hosting on a managed platform means never learning what the platform is doing for you. Running it myself meant I had to understand reverse proxying, TLS, process supervision and deploy automation well enough to fix them at 2am when a customer's payment is not going through. That knowledge is what made the [nginx 405 webhook bug](/projects/earlydmv) findable rather than mysterious.
-
-## What I built
-
-**Cloudflare Tunnel** exposes the local machine publicly without opening a port on my network or holding a static IP.
-
-**nginx** handles reverse proxying to the application processes and TLS termination.
-
-**launchd** supervises the services, so they come back on their own after a restart or a crash.
-
-**GitHub Actions with self-hosted runners** deploys to the same box that serves the sites, which means a deploy is a normal CI job rather than a manual copy.
-
-### The tradeoff, stated honestly
-
-This setup has a single point of failure — the hardware, and the residential connection it sits on. That is an acceptable trade at the current scale, where an outage costs me a support email, and it would not be acceptable at 2,000 clients. The architecture is designed so the application layer can move to managed hosting without a rewrite; what stays behind is the box, not the code.
-
-## Results
-
-- Two live production sites, both serving paying customers.
-- **$0** cloud hosting cost.
+If my hardware or my internet goes down, so do both sites. I am fine with that at this size. With thousands of clients I would move to something with a backup.

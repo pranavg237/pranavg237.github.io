@@ -90,7 +90,7 @@ export const profile = {
    * of 12 Oct 2026 list Finance and Data Science as intended, not declared.
    */
   oneLiner:
-    'Founder of Quant Labs LLC. Running Protestly and EarlyDMV while studying finance + data science at UIUC.',
+    'I started Quant Labs LLC. I run Protestly and EarlyDMV while I study finance and data science at UIUC.',
   location: 'Carrollton, TX',
   email: 'prg6@illinois.edu',
   altEmail: 'pranav.gillella1@gmail.com',
@@ -110,16 +110,16 @@ export const links: readonly Link[] = [
 export const headline: readonly Stat[] = [
   {
     value: '$32K',
-    label: 'cut from property tax bills for 30 homeowners',
+    label: 'saved on property taxes for 30 homeowners',
     tone: 'protestly',
   },
   {
     value: '2 weeks',
-    label: 'cut from the wait for a DPS appointment, on average',
+    label: 'off the wait for a DPS appointment, on average',
     tone: 'earlydmv',
   },
-  { value: '$9K', label: 'Quant Labs revenue in its first 3 months' },
-  { value: '4.00', label: 'current GPA at UIUC' },
+  { value: '$9K', label: 'made by Quant Labs in its first 3 months' },
+  { value: '4.00', label: 'my GPA at UIUC right now' },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -128,16 +128,16 @@ export const experience: readonly Job[] = [
   {
     org: 'Quant Labs LLC',
     tones: ['protestly', 'earlydmv'],
-    short: 'Two products, built and run alone. $9K in the first 3 months.',
+    short: 'I built both products and run them myself. $9K in the first 3 months.',
     role: 'Founder & CEO',
     dates: 'Jun 2026 – Present',
     location: 'Carrollton, TX',
     summary:
-      'A two-product software company I run alone, across product, infrastructure, payments, legal and go-to-market. $9K in revenue over the first 3 months.',
+      'My company. It has two products, and I do all of it myself: the code, the servers, payments, legal and marketing. It made $9K in the first 3 months.',
     bullets: [
-      'Drafted the Terms of Service, Privacy Policy and Refund Policy for both products, without outside counsel.',
-      'Handle all customer acquisition, billing and support across both product lines.',
-      'Self-host both sites on personal Linux hardware behind a Cloudflare Tunnel, at $0 hosting cost.',
+      'Wrote the Terms of Service, Privacy Policy and Refund Policy for both products myself.',
+      'Find the customers, send the bills and handle support for both.',
+      'Host both sites on my own Linux hardware behind a Cloudflare Tunnel, so hosting costs $0.',
     ],
     subRoles: [
       {
@@ -145,13 +145,13 @@ export const experience: readonly Job[] = [
         tone: 'earlydmv',
         href: 'https://earlydmv.com',
         summary:
-          'A paid service that finds and secures earlier Texas DPS driver license appointments. I founded it and am its full-stack developer.',
+          'A paid service that gets people an earlier Texas DPS driver license appointment. I started it and wrote all of the code.',
         bullets: [
-          'Cut appointment waits by 2 weeks on average across 10 customers in the first 2 months.',
-          'Built the full stack solo in Django and HTMX, with Stripe checkout, Apple Pay and transactional email.',
-          'Set up CI/CD on self-hosted GitHub Actions runners, and fixed live failures — nginx 405s blocking Stripe webhooks, Apple Pay domain verification.',
-          'Rearchitected and rebranded it from an earlier SlotFinder build split across three repositories.',
-          'Shipped an animated demo on GitHub Pages and ran go-to-market through TikTok, Instagram, Facebook and print flyers.',
+          'Got 10 customers in the first 2 months an appointment 2 weeks sooner on average.',
+          'Built it alone in Django and HTMX, with Stripe checkout, Apple Pay and automatic emails.',
+          'Set up automatic deploys with GitHub Actions on my own runners. Fixed problems on the live site, like nginx blocking Stripe webhooks with 405 errors and Apple Pay not verifying the domain.',
+          'Rebuilt and renamed it from my first version, SlotFinder, which was split across three repositories.',
+          'Made an animated demo and promoted it on TikTok, Instagram, Facebook and printed flyers.',
         ],
       },
       {
@@ -159,50 +159,50 @@ export const experience: readonly Job[] = [
         tone: 'protestly',
         href: 'https://theqntlabs.com',
         summary:
-          'Automated property tax protests for Denton County homeowners, on a no-win, no-fee 25% contingency with zero upfront cost. I founded it and am its property tax consultant.',
+          'Property tax protests for homeowners in Denton County. There is nothing to pay upfront. I take 25% of what I save them, and if I save them nothing they pay nothing.',
         bullets: [
-          'Represented 30 homeowners in Appraisal Review Board video hearings, cutting their tax bills by $32K and generating $8K in fees.',
-          'Retained all 30 clients for a second protest cycle — a 100% commitment rate after the first full season.',
-          'Engineered 4 Claude AI agent skills: DCAD data pulls, 6-page evidence packets, eFile submission, counter-offer evaluation and hearing prep.',
-          'Designed a client portal — 3-step intake, status dashboard, admin panel — over a DCAD ingest pipeline with cap-aware savings math and automated invoicing.',
-          'Filed protests on comparable sales, equity and market trend evidence under Texas Tax Code 41.41, 41.43 and 23.01.',
-          'Pursuing a Texas real estate license and a TDLR property tax consultant license, while expanding into the Collin, Tarrant and Dallas appraisal districts.',
+          'Represented 30 homeowners in Appraisal Review Board video hearings. They saved $32K on their tax bills and I earned $8K in fees.',
+          'All 30 committed to a second year after the first full season.',
+          'Built 4 Claude skills that pull the appraisal data, put together the 6-page evidence packet, file the protest online, check counter-offers and prep me for hearings.',
+          'Designed a client portal with a 3-step sign-up, a status dashboard, an admin panel and automatic invoices. The savings math accounts for the homestead cap.',
+          'Filed protests using comparable sales, equity and market trends under Texas Tax Code 41.41, 41.43 and 23.01.',
+          'Working on my Texas real estate license and TDLR property tax consultant license, and expanding to Collin, Tarrant and Dallas counties.',
         ],
       },
     ],
   },
   {
     org: 'Snow City Cafe',
-    short: 'Customer service, food prep and cash handling in a high-volume cafe.',
+    short: 'Took orders, made food and handled the register at a busy cafe.',
     role: 'Cafe Associate',
     dates: 'Feb 2026 – Aug 2026',
     location: 'Carrollton, TX',
     bullets: [
-      'Customer service, food prep and cash handling in a high-volume cafe.',
-      'Held order accuracy and service speed through peak hours on a rotating shift team.',
+      'Took orders, made food and handled the register at a busy cafe.',
+      'Kept orders fast and correct during the rush, with a different crew each shift.',
     ],
   },
   {
     org: 'Intellichoice Tutoring',
-    short: 'Recruited 15+ peer tutors to serve 200 elementary students.',
+    short: 'Recruited 15+ student tutors to teach 200 elementary students.',
     role: 'Co-President',
     dates: 'Aug 2025 – May 2026',
     location: 'Carrollton, TX',
     bullets: [
-      'Recruited 15+ peer tutors through social media and club partnerships to serve 200 elementary students.',
-      'Ran 3-hour Saturday sessions at a local elementary school, Pre-Algebra through Calculus and Physics.',
-      'Handled scheduling and logistics for a community math and science program serving underserved students.',
+      'Recruited 15+ student tutors through social media and other clubs. Together we taught 200 elementary students.',
+      'Ran 3-hour sessions every Saturday at a local elementary school, covering Pre-Algebra through Calculus and Physics.',
+      'Took care of scheduling and logistics for the program, which brings math and science help to underserved students.',
     ],
   },
   {
     org: 'Self-Employed',
-    short: 'Tutored 5 AP Calculus students. All 5 scored a 4 or higher.',
+    short: 'Tutored 5 AP Calculus students. All 5 got a 4 or higher.',
     role: 'Private Tutor',
     dates: 'Dec 2024 – May 2026',
     location: 'Remote',
     bullets: [
-      'Tutored 5 AP Calculus AB and BC students nationwide, 2 hours weekly across two academic years.',
-      'All 5 scored a 4 or higher on the AP exam, with course averages above 85%.',
+      'Tutored 5 AP Calculus AB and BC students around the country, 2 hours a week over two school years.',
+      'All 5 got a 4 or higher on the AP exam and kept their class averages above 85%.',
     ],
   },
 ];
@@ -218,26 +218,26 @@ export const projects: readonly Job[] = [
   {
     org: 'Linux, nginx, Cloudflare Tunnel',
     tones: ['infra'],
-    short: 'Both business sites on my own hardware, at $0 hosting cost.',
+    short: 'Both of my business sites run on my own hardware for $0.',
     role: 'Self-Hosted Web Infrastructure',
     dates: 'Jun 2026 – Present',
     bullets: [
-      'Operate both production business sites off local Linux hardware behind a Cloudflare Tunnel, at $0 hosting cost.',
-      'Configured nginx reverse proxying, TLS termination, launchd service supervision and GitHub Actions self-hosted runners for deploys.',
+      'Run both business sites on my own Linux hardware behind a Cloudflare Tunnel, so hosting costs $0.',
+      'Set up nginx, TLS and GitHub Actions runners for deploys.',
     ],
   },
   {
     org: 'Python, Alpaca Markets API',
     tones: ['backtester'],
-    short: 'A backtester with the metrics written from scratch.',
+    short: 'A backtester I wrote from scratch, metrics included.',
     role: 'MA Crossover Backtesting Engine',
     dates: 'Mar 2026 – Present',
     bullets: [
-      'Built a moving average crossover backtesting engine in Python: signal generation, position sizing, transaction costs and equity curve simulation.',
-      'Wrote the metrics from scratch — Sharpe, maximum drawdown, win rate — instead of using a backtesting library.',
-      'Ran it on a $100K paper portfolio through the Alpaca Markets API. Paper trading, not live capital.',
-      'Applied walk-forward optimization across short and long SMA windows to remove look-ahead bias.',
-      'Extending it to a Fama-French factor model, alongside Joshi’s quant finance interview guide.',
+      'Built a moving average crossover backtester in Python that handles the signals, position sizes, trading costs and the full equity curve.',
+      'Wrote the Sharpe ratio, max drawdown and win rate myself instead of using a backtesting library.',
+      'Ran it on a $100K paper portfolio through Alpaca. That is simulated money, not real money.',
+      'Used walk-forward optimization to pick the averages, so the test never gets to see the future.',
+      'Adding a Fama-French factor model next, while I work through Joshi’s quant interview guide.',
     ],
   },
 ];
@@ -252,55 +252,55 @@ export const leadership: readonly Job[] = [
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
     bullets: [
-      'Attend weekly sessions on derivatives pricing, market microstructure and quantitative trading strategy.',
-      'Work with peers on Python-based research and trading projects outside of coursework.',
+      'Go to weekly sessions on derivatives pricing, market microstructure and trading strategy.',
+      'Work on Python research and trading projects with other members outside of class.',
     ],
   },
   {
     org: 'Illini Venture Capital Association, University of Illinois',
-    short: '8-week venture capital bootcamp. Placed 2nd of 10 teams in its Shark Tank pitch competition.',
+    short: '8-week venture capital bootcamp. My team got 2nd out of 10 in its Shark Tank competition.',
     role: 'Analyst',
     dates: 'Sep 2026 – Present',
     location: 'Champaign, IL',
     bullets: [
-      'Selected through a competitive application to join the student venture capital organization at the University of Illinois.',
-      'Complete an 8-week venture capital bootcamp on the investment process, alongside live projects with partner venture firms.',
-      'Placed 2nd of 10 teams in the bootcamp’s Shark Tank competition, pitching Fragment AI’s pre-Series A raise to judges role-playing partners at top venture firms.',
-      'Built the financial model and valuation, designed the full pitch deck with AI tools, and fielded 4 of the 12 minutes of investor Q&A.',
+      'Got in through a competitive application.',
+      'The bootcamp is 8 weeks on how venture investing works, along with live projects for venture firms.',
+      'My team got 2nd out of 10 in the bootcamp’s Shark Tank competition. We pitched Fragment AI’s pre-Series A raise to judges playing partners at top venture firms.',
+      'I built the financial model and valuation, designed the pitch deck with AI tools, and answered 4 of the 12 minutes of investor questions.',
     ],
   },
   {
     org: 'SIG-ICPC (Illinois Programming League), University of Illinois',
-    short: 'Preparing for the ICPC regional, and working on the online judge.',
+    short: 'Getting ready for the ICPC regional and working on the club’s online judge.',
     role: 'Member, Project Team',
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
     bullets: [
-      'Preparing for the ICPC regional competition as an active member of the University of Illinois competitive programming group.',
-      'On the online judge project team, working on rate limiting for the judge.',
+      'Getting ready for the ICPC regional with the competitive programming group at Illinois.',
+      'On the project team for the online judge. I am working on its rate limiting.',
     ],
   },
   {
     org: 'Gies Ambassadors, Gies College of Business',
-    short: 'Campus tours and student panels for prospective students.',
+    short: 'I give campus tours and speak on panels for prospective students.',
     role: 'Ambassador',
     dates: 'Aug 2026 – Present',
     location: 'Champaign, IL',
     bullets: [
-      'Promote Gies to prospective and admitted students and families through campus tours and student panels.',
-      'Support recruitment and branding through video features, photo shoots and admitted student events.',
+      'Give campus tours and speak on student panels for prospective and admitted students and their families.',
+      'Help with recruiting through videos, photo shoots and admitted student events.',
     ],
   },
   {
     org: 'Hebron High School Band',
-    short: 'Led a squad in a 200+ member ensemble. 1st at UIL State in 2024.',
+    short: 'Led a squad in a band of 200+ people. We won UIL State in 2024.',
     role: 'Squad Leader',
     dates: 'Aug 2022 – May 2026',
     location: 'Carrollton, TX',
     bullets: [
-      'Led a squad in a 200+ member ensemble, as liaison between the directors and members.',
-      'Earned consecutive Superior ratings at UIL Solo and Ensemble competition.',
-      'With the ensemble: 3rd at BOA Grand Nationals (2023), 1st at UIL State (2024), 1st at BOA Super Regionals (2025).',
+      'Led a squad in a band of 200+ people and was the link between the directors and the members.',
+      'Earned Superior ratings in a row at UIL Solo and Ensemble.',
+      'As a band we got 3rd at BOA Grand Nationals (2023), 1st at UIL State (2024) and 1st at a BOA Super Regional (2025).',
     ],
   },
 ];
@@ -318,7 +318,7 @@ export const education: readonly Education[] = [
     bullets: [
       'Fall 2026: Microeconomics, Public Speaking, CS 124, Business 101, and Freshman Academy (FIN 199).',
       'Spring 2027: Corporate Finance (FIN 221), Data Science Discovery (STAT 107), Finance Academy, Introduction to Operations and Supply Chain Management, and Writing and Research.',
-      'Planned coursework: Linear Algebra for Data Science (MATH 227) and Accounting (ACCY 201).',
+      'After that: Linear Algebra for Data Science (MATH 227) and Accounting (ACCY 201).',
     ],
   },
   {
@@ -383,7 +383,6 @@ export const skills: readonly SkillGroup[] = [
           'Linux (self-hosted)',
           'nginx',
           'Cloudflare Tunnel',
-          'launchd',
           'GitHub Actions (self-hosted runners)',
           'Git/GitHub',
         ],
@@ -430,7 +429,7 @@ export const outsideOfWork: readonly string[] = [
   'Timberwolves and Vikings',
   'Apple hardware',
   'Running local AI models',
-  'Math problems for their own sake',
+  'Doing math problems for fun',
 ];
 
 /** Shown on /resume next to the PDF link. Update when public/resume.pdf changes. */

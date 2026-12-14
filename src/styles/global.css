@@ -422,6 +422,14 @@ time,
   min-width: 1px;
 }
 
+/* On a phone the rail would land right above the footer, which has the same
+   links. The home page has no one-liner there and keeps its row. */
+@media (max-width: 49.99rem) {
+  .rail:not(.rail--row) {
+    display: none;
+  }
+}
+
 @media (min-width: 50rem) {
   .rail {
     order: -1;

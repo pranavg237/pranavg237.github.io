@@ -7,18 +7,20 @@ import ProjectFigure from '../../components/ProjectFigure.astro';
 import Stats from '../../components/Stats.astro';
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: { project },
+    props: { project, next: projects[(i + 1) % projects.length]! },
   }));
 }) satisfies GetStaticPaths;
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { Content } = await render(project);
 
 const linkLabels: Record<string, string> = {
-  repo: 'Repository',
+  repo: 'Code on GitHub',
   demo: 'Demo',
 };
 
@@ -32,7 +34,7 @@ const projectLinks = Object.entries(project.data.links).filter(
 ---
 
 <Base
-  title={`${project.data.title} — Pranav Gillella`}
+  title={`${project.data.title} | Pranav Gillella`}
   description={project.data.tagline}
 >
   {/* Picture, numbers, two sentences. The write-up is one click down. */}
@@ -82,7 +84,7 @@ const projectLinks = Object.entries(project.data.links).filter(
     }
 
     <details class="writeup">
-      <summary>Read the full write-up</summary>
+      <summary>Read more about how it works</summary>
       <div class="writeup__body">
         <p class="writeup__role">{project.data.role}</p>
         <ul class="chips">
@@ -97,7 +99,12 @@ const projectLinks = Object.entries(project.data.links).filter(
   </div>
 
   <Section gap="tight">
-    <p class="more"><a href="/projects">All projects</a></p>
+    <div class="onward">
+      <p class="onward__next" data-tone={next.data.tone}>
+        <a href={`/projects/${next.id}`}><span>Next project</span>{next.data.title}</a>
+      </p>
+      <p class="more"><a href="/projects">All projects</a></p>
+    </div>
   </Section>
 </Base>
 
@@ -229,5 +236,36 @@ const projectLinks = Object.entries(project.data.links).filter(
 
   .writeup__body .prose {
     margin-top: 2.25rem;
+  }
+
+  .onward {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+  }
+
+  .onward__next a {
+    display: block;
+    color: var(--tone);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .onward__next a:hover {
+    color: var(--ink);
+  }
+
+  .onward__next span {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: var(--fs-label);
+    letter-spacing: 0;
   }
 </style>

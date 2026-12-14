@@ -279,7 +279,7 @@ keyed by slug:
 |---|---|
 | EarlyDMV | A screenshot of the live site (`src/assets/projects/earlydmv.png`). Retake it when the site changes: 1160 x 725 at 2x. |
 | Protestly | A screenshot of `theqntlabs.com` in two shapes: `protestly.png` (1280 x 800) and `protestly-wide.png` (1600 x 600, the lead tile), both at 2x. Retake both when the site changes. |
-| MA crossover backtester | Real SPY closes with the two averages. On its own page the windows are sliders. |
+| Moving average backtester | Real SPY closes with the two averages. On its own page the windows are sliders. |
 | Self-hosted infrastructure | The path a request takes. |
 
 Colour comes from photographs, screenshots and the project colours in §11.
@@ -328,3 +328,14 @@ mouse, focus turns them from the keyboard, and on a touch screen the first tap
 turns and the second opens the page. With reduced motion the sides swap without
 the spin. Both sides are always in the HTML. If a `summary` grows past about 35
 words, check that it still fits the smallest tile (320px phone, and 1120px wide).
+
+## 12. Wording
+
+Every line should sound like Pranav talking, at his request (13 Dec 2026).
+
+- First person, short sentences, everyday words. "I am" over "I'm" in most places.
+- No em dashes, in text or in page titles. Titles use `|`.
+- Say what happened, then the number. "They saved $32K", not "driving $32K in savings".
+- No stories, motives or causes that Pranav has not given. If the reason is not
+  known, leave it out.
+- The résumé PDFs keep their own formal wording. Facts must match; phrasing need not.

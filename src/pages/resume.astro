@@ -20,8 +20,8 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
 ---
 
 <Base
-  title="Résumé — Pranav Gillella"
-  description="Download Pranav Gillella's résumé as a PDF, or read the same record inline."
+  title="Résumé | Pranav Gillella"
+  description="Download Pranav Gillella's résumé as a PDF, or read it on the page."
 >
   <Section title="Résumé" as="h1" gap="tight">
     <a
@@ -42,12 +42,13 @@ const updated = new Date(`${resumeUpdated}T00:00:00Z`).toLocaleDateString(
       target="_blank"
     >
       <span>Full version</span>
-      <span class="download__note">Three pages, everything in detail</span>
+      <span class="download__note">Three pages, with everything</span>
     </a>
     {/* Running prose, so the links keep their underlines. */}
     <p class="prose note">
-      The full record is below. The <a href="/experience">experience page</a> has
-      the short version. For anything not covered here, email <a
+      It is all written out below too. The <a href="/experience"
+        >experience page</a
+      > has the short version. If you have a question, email me at <a
         href={`mailto:${profile.email}`}>{profile.email}</a
       > or <a href={`mailto:${profile.altEmail}`}>{profile.altEmail}</a>.
     </p>
