@@ -265,6 +265,8 @@ export const leadership: readonly Job[] = [
     bullets: [
       'Selected through a competitive application to join the student venture capital organization at the University of Illinois.',
       'Complete an 8-week venture capital bootcamp on the investment process, alongside live projects with partner venture firms.',
+      'Placed 2nd of 10 teams in the bootcamp’s Shark Tank competition, pitching Fragment AI’s pre-Series A raise to judges role-playing partners at top venture firms.',
+      'Built the financial model and valuation, designed the full pitch deck with AI tools, and fielded 4 of the 12 minutes of investor Q&A.',
     ],
   },
   {
@@ -335,6 +337,7 @@ export const education: readonly Education[] = [
 /* -------------------------------------------------------------------------- */
 
 export const awards: readonly Award[] = [
+  { name: '2nd Place of 10 Teams, IVCA Shark Tank Pitch Competition', date: 'Dec 2026' },
   {
     name: 'TMEA All-State Band',
     issuer: 'Texas Music Educators Association',
